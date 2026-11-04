@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='cadastro.css') }}">
+</head>
+
+<body>
+
+    <div class="pagina">
+
+        <header>
+
+            <div class="logo">
+                <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
+                estuda<span>+</span>
+            </div>
+
+            <nav>
+                <a href="#">Início</a>
+                <a href="#">Cronograma</a>
+                <a href="#">Materiais</a>
+                <a href="#">Dicas</a>
+                <a href="#">Sobre</a>
+            </nav>
+
+        </header>
+
+
+        <main>
+
+            <div class="ilustracao">
+
+                <img src="{{ url_for('static', filename='cadastro.png') }}"
+                     alt="Mascote do Estuda+ estudando">
+
+                <h1>Crie sua conta!</h1>
+
+                <p>
+                    Faça parte da nossa comunidade e comece<br>
+                    a organizar seus estudos.
+                </p>
+
+            </div>
+
+            <div class="conteudo">
+
+                <form method="POST">
+
+                    <label for="nome">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu E-mail"
+                        required
+                    >
+
+                    <label for="usuario">Usuário</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Escolha um nome de usuário"
+                        required
+                    >
+
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Crie uma senha"
+                        required
+                    >
+
+                    <label for="confirmar_senha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmar_senha"
+                        name="confirmar_senha"
+                        placeholder="Confirme sua senha"
+                        required
+                    >
+
+                    <div class="termos">
+                        <input type="checkbox" id="termos" required>
+
+                        <label for="termos">
+                            Li e concordo com os
+                            <a href="#">Termos de Uso</a>
+                            e
+                            <a href="#">Política de Privacidade</a>
+                        </label>
+                    </div>
+
+                    <button type="submit">Cadastrar</button>
+
+                </form>
+
+                <p class="login">
+                    Já tem uma conta?
+                    <a href="#">Faça login</a>
+                </p>
+
+            </div>
+
+        </main>
+
+        <!-- RODAPÉ -->
+        <footer>
+
+            <p>♧ Feito para estudantes</p>
+            <p>♧ Seus dados seguros</p>
+            <p>♡ 100% gratuito</p>
+            <p>Estuda +</p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #000000;
+}
+
+.pagina {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO */
+
+header {
+    height: 67px;
+    background: #fbf2e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #352519;
+}
+
+.logo span {
+    color: #ce8046;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 14px;
+}
+
+/* CONTEÚDO */
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 40px 7%;
+    gap: 50px;
+}
+
+.ilustracao {
+    width: 50%;
+    text-align: center;
+}
+
+.ilustracao img {
+    width: 300px;
+    max-width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.ilustracao h1 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-top: 10px;
+}
+
+.ilustracao p {
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+/* FORMULÁRIO */
+
+.conteudo {
+    width: 40%;
+    max-width: 380px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+input {
+    height: 38px;
+    border: 1px solid #999999;
+    border-radius: 9px;
+    padding: 0 13px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+input:focus {
+    border: 2px solid #ff781e;
+}
+
+.regras {
+    margin: 0 0 20px 12px;
+}
+
+.regras p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.regras p::first-letter {
+    color: #4caf50;
+}
+
+button {
+    height: 38px;
+    background: #ff781e;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 3px;
+}
+
+button:hover {
+    background: #e96b16;
+}
+
+.erro {
+    color: #d93025;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* RODAPÉ */
+
+footer {
+    min-height: 48px;
+    background: #fbf5ed;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: #ce8046;
+    font-size: 11px;
+    padding: 10px;
+}
+
+.marca {
+    color: #352519;
+}

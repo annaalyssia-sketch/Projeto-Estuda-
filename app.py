@@ -73,6 +73,33 @@ def logout():
         return redirect(url_for("login"))
     return render_template("logout.html")
 
+# Página de senha alterada
+@app.route("/senha_alterada")
+def senha_alterada():
+    return render_template("senha_alterada.html")
+
+# Redefinir senha 
+@app.route("/redefinir_senha", methods = ["GET", "POST"])
+def redefinir_senha():
+    if request.method == "POST":
+        senha = request.form.get("senha")
+        confirmar_senha = request.form.get("confirmar_senha")
+
+        if senha != confirmar_senha:
+            flash("As senhas não são iguais.", "erro")
+            return redirect(url_for("redefinir_senha"))
+
+        if len(senha) < 8:
+            flash("A senha precisa ter pelo menos 8 caracteres.", "erro")
+            return redirect(url_for("redefinir_senha"))
+        return redirect(url_for("senha_alterada"))
+    return render_template("redefinir_senha.html")
+
+# Página de cadastro
+@app.route("/cadastro", methods=["GET", "POST"])
+def cadastro():
+    return render_template("cadastro.html")
+
 
 
 # Criar tabelas

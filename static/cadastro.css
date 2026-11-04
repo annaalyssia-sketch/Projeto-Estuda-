@@ -1,0 +1,259 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: #000000;
+}
+
+.pagina {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO */
+
+header {
+    min-height: 78px;
+    background: #fbf2e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 36px;
+    font-weight: bold;
+    color: #352519;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo span {
+    color: #ce8046;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #ff781e;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 30px 7%;
+    gap: 50px;
+}
+
+.ilustracao {
+    width: 48%;
+    text-align: center;
+}
+
+.ilustracao img {
+    width: 340px;
+    max-width: 100%;
+    height: 230px;
+    object-fit: contain;
+}
+
+.ilustracao h1 {
+    font-size: 48px;
+    font-weight: normal;
+    margin-top: 15px;
+}
+
+.ilustracao p {
+    font-size: 20px;
+    line-height: 1.5;
+    margin-top: 18px;
+}
+
+/* FORMULÁRIO */
+
+.conteudo {
+    width: 42%;
+    max-width: 400px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form > label {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+form > input {
+    width: 100%;
+    height: 40px;
+    border: 1.5px solid #999999;
+    border-radius: 9px;
+    padding: 0 14px;
+    margin-bottom: 12px;
+    outline: none;
+    font-size: 12px;
+}
+
+form > input:focus {
+    border: 2px solid #ff781e;
+}
+
+/* TERMOS DE USO */
+
+.termos {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 0 12px;
+}
+
+.termos input {
+    width: 19px;
+    height: 19px;
+    accent-color: #ff781e;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.termos label {
+    font-size: 12px;
+}
+
+.termos a {
+    color: #ff781e;
+    text-decoration: none;
+}
+
+/* BOTÃO CADASTRAR */
+
+button {
+    width: 100%;
+    height: 45px;
+    background: #ff781e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e96b16;
+}
+
+/* LINK PARA LOGIN */
+
+.login {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login a {
+    color: #ff781e;
+    text-decoration: none;
+}
+
+.login a:hover {
+    text-decoration: underline;
+}
+
+/* RODAPÉ */
+
+footer {
+    min-height: 60px;
+    background: #fbf5ed;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: #ce8046;
+    font-size: 12px;
+    padding: 10px;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer p:last-child {
+    color: #352519;
+}
+
+/* TELAS MENORES */
+
+@media (max-width: 750px) {
+
+    header {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main {
+        flex-direction: column;
+        padding: 30px 20px;
+        gap: 30px;
+    }
+
+    .ilustracao,
+    .conteudo {
+        width: 100%;
+    }
+
+    .ilustracao h1 {
+        font-size: 36px;
+    }
+
+    .ilustracao p {
+        font-size: 16px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
