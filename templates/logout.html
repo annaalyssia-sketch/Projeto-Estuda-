@@ -1,143 +1,46 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Encerrar sessão</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: white;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.modal {
-    width: 495px;
-    max-width: 95%;
-    background: #fafafa;
-    border-radius: 12px;
-    padding: 18px 35px 40px;
-    text-align: center;
-}
-
-.icone {
-    width: 98px;
-    height: 98px;
-    background: #f8e1df;
-    border-radius: 50%;
-    margin: 0 auto 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.icone svg {
-    width: 38px;
-    height: 38px;
-    stroke: #ff403b;
-    stroke-width: 2;
-    fill: none;
-}
-
-h1 {
-    font-size: 28px;
-    font-weight: 500;
-    margin-bottom: 5px;
-}
-
-p {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 22px;
-}
-
-.botoes {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-}
-
-button {
-    width: 135px;
-    height: 31px;
-    border-radius: 7px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.cancelar {
-    background: transparent;
-    border: 1px solid #999;
-    color: #111;
-}
-
-.sair {
-    background: #ff791f;
-    border: none;
-    color: white;
-}
-
-@media (max-width: 450px) {
-    .modal {
-        padding: 20px 15px 30px;
-    }
-
-    h1 {
-        font-size: 24px;
-    }
-
-    .botoes {
-        gap: 12px;
-    }
-
-    button {
-        width: 45%;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encerrar sessão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='logout.css') }}">
 </head>
 
 <body>
 
-<div class="modal">
+    <div class="modal">
 
-    <div class="icone">
-        <svg viewBox="0 0 40 40">
-            <path d="M20 7 H7 V33 H20"/>
-            <path d="M15 20 H34"/>
-            <path d="M27 13 L34 20 L27 27"/>
-        </svg>
+        <div class="icone">
+            <svg viewBox="0 0 40 40">
+                <path d="M20 7 H7 V33 H20"/>
+                <path d="M15 20 H34"/>
+                <path d="M27 13 L34 20 L27 27"/>
+            </svg>
+        </div>
+
+        <h1>Encerrar sessão?</h1>
+
+        <p>
+            Tem certeza que deseja sair da sua conta?<br>
+            Você precisará fazer login novamente para<br>
+            acessar sua conta.
+        </p>
+
+        <form action="{{ url_for('logout') }}" method="POST" class="botoes">
+
+            <button type="button" class="cancelar" onclick="history.back()">
+                Cancelar
+            </button>
+
+            <button type="submit" class="sair">
+                Sair da conta
+            </button>
+
+        </form>
+
     </div>
-
-    <h1>Encerrar sessão?</h1>
-
-    <p>
-        Tem certeza que deseja sair da sua conta?<br>
-        Você precisará fazer login novamente para<br>
-        acessar sua conta.
-    </p>
-
-    <div class="botoes">
-        <button class="cancelar" onclick="history.back()">
-            Cancelar
-        </button>
-
-        <button class="sair" onclick="window.location.href='login.html'">
-            Sair da conta
-        </button>
-    </div>
-
-</div>
 
 </body>
 </html>

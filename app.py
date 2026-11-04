@@ -1,8 +1,9 @@
 
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager, UserMixin, login_user
+from flask_login import LoginManager, UserMixin, login_user, logout_user
 from werkzeug.security import check_password_hash
+
 
 app = Flask(__name__)
 
@@ -28,7 +29,6 @@ class Usuario(UserMixin, db.Model):
 @login_manager.user_loader
 def carregar_usuario(usuario_id):
     return db.session.get(Usuario, int(usuario_id))
-
 
 # Página inicial
 @app.route("/")
@@ -59,6 +59,20 @@ def login():
             flash("E-mail ou senha incorretos!")
 
     return render_template("login.html")
+
+# Página de esqueceu senha 
+@app.route("/esqueceu-senha")
+def esqueceu_senha():
+    return render_template("esqueceu_senha.html")
+
+# Página de logout
+@app.route("/logout", methods=["GET", "POST"])
+def logout():
+    if request.method == "POST":
+        logout_user()
+        return redirect(url_for("login"))
+    return render_template("logout.html")
+
 
 
 # Criar tabelas

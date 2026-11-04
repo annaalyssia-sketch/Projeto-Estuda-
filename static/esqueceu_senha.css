@@ -1,0 +1,253 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+/* Página */
+.pagina {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #fbf2e9;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.logo h2 {
+    color: #352519;
+    font-size: 32px;
+}
+
+.logo span {
+    color: #ff781e;
+}
+
+/* Menu */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #17120f;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #ff781e;
+}
+
+/* Área principal */
+main {
+    flex: 1;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 50px 0;
+}
+
+/* Ilustração */
+.ilustracao {
+    width: 42%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ilustracao img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Conteúdo */
+.conteudo {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Descrição */
+.descricao {
+    color: #17120f;
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Formulário */
+form {
+    width: 100%;
+}
+
+/* Campo de e-mail */
+.campo {
+    width: 100%;
+    height: 72px;
+    border: 2px solid #99938e;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+
+.campo span {
+    font-size: 27px;
+    color: #352519;
+    margin-right: 20px;
+}
+
+.campo input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 17px;
+}
+
+.campo input::placeholder {
+    color: #777;
+}
+
+.campo:focus-within {
+    border: 2px solid #ff781e;
+}
+
+/* Botão */
+form button {
+    width: 100%;
+    height: 72px;
+    background-color: #ff781e;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #e96813;
+}
+
+/* Voltar ao login */
+.voltar {
+    display: block;
+    text-align: center;
+    margin-top: 35px;
+    color: #17120f;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.voltar:hover {
+    color: #ff781e;
+}
+
+/* Rodapé */
+footer {
+    background-color: #fbf5ec;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px;
+}
+
+footer span {
+    color: #d66e2a;
+    font-size: 14px;
+}
+
+/* Telas menores */
+@media (max-width: 700px) {
+
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        width: 90%;
+        flex-direction: column;
+        gap: 25px;
+        padding: 30px 0;
+    }
+
+    .ilustracao,
+    .conteudo {
+        width: 100%;
+    }
+
+    .ilustracao img {
+        max-width: 280px;
+    }
+
+    .conteudo h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    .descricao {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .campo,
+    form button {
+        height: 55px;
+    }
+
+    .voltar {
+        font-size: 23px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}

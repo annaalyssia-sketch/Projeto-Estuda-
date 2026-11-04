@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esqueceu senha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='esqueceu_senha.css') }}">
+</head>
+
+<body>
+    <div class="pagina">
+
+        <header>
+             <div class="logo">
+                <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
+                <h2>estuda<span>+</span></h2>
+            </div>
+
+            <nav>
+                <a href="#">Início</a>
+                <a href="#">Cronograma</a>
+                <a href="#">Materiais</a>
+                <a href="#">Dicas</a>
+                <a href="#">Sobre</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="ilustracao">
+                <img src="{{ url_for('static', filename='esqueceu_senha.png') }}" alt="Mascote esqueceu_senha">
+
+            </div>
+
+            <div class="conteudo">
+                <h2>Esqueceu sua senha ?</h2>
+
+                <p class="descricao">
+                    Digite seu e-mail e enviaremos um link para
+                    você redefinir sua senha.
+                </p>
+
+                <form action="#" method="post">
+                    <div class="campo">
+                        <span>✉</span>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="seuemail@gmail.com"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">Enviar link</button>
+                </form>
+
+                <a href="{{ url_for('login') }}" class="voltar">
+                    ⟵ Voltar ao login
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <span>♧ Feito para estudantes</span>
+            <span>♢ Seus dados seguros</span>
+            <span>♡ 100% gratuito</span>
+            <span class="marca">Estuda +</span>
+        </footer>
+
+    </div>
+</body>
+</html>
