@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senha alterada - Estuda+</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #202020;
+            padding: 12px;
+        }
+
+        .pagina {
+            max-width: 1000px;
+            min-height: 500px;
+            height: calc(100vh - 24px);
+            margin: auto;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CABEÇALHO */
+        header {
+            height: 64px;
+            min-height: 64px;
+            background: #fff4e8;
+            border: 2px solid #83c5f5;
+            padding: 10px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #49301f;
+        }
+
+        .logo span {
+            color: #ff791f;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #111;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* CONTEÚDO */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 35px;
+        }
+
+        /* ÍCONE DE SUCESSO */
+        .ilustracao {
+            width: 180px;
+            height: 180px;
+            background: #faf4ec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .ilustracao svg {
+            width: 150px;
+            height: 150px;
+        }
+
+        /* TEXTO */
+        .conteudo {
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 29px;
+            color: #111;
+            margin-bottom: 18px;
+        }
+
+        .descricao {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        /* BOTÃO */
+        button {
+            height: 39px;
+            width: 335px;
+            max-width: 100%;
+            border: none;
+            border-radius: 9px;
+            background: #ff791f;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ed6814;
+        }
+
+        /* RODAPÉ */
+        footer {
+            min-height: 42px;
+            background: #fff4e8;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 10px;
+            padding: 12px;
+            color: #e87532;
+            font-size: 9px;
+        }
+
+        footer .marca {
+            color: #49301f;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 650px) {
+
+            header {
+                height: auto;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+
+            .ilustracao {
+                width: 150px;
+                height: 150px;
+            }
+
+            .ilustracao svg {
+                width: 125px;
+                height: 125px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            footer {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="pagina">
+
+        <!-- CABEÇALHO -->
+        <header>
+
+            <div class="logo">
+                estuda<span>+</span>
+            </div>
+
+            <nav>
+                <a href="#">Início</a>
+                <a href="#">Cronograma</a>
+                <a href="#">Materiais</a>
+                <a href="#">Dicas</a>
+                <a href="#">Sobre</a>
+            </nav>
+
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main>
+
+            <div class="ilustracao">
+
+                <svg viewBox="0 0 150 150">
+
+                    <circle
+                        cx="75"
+                        cy="75"
+                        r="70"
+                        fill="none"
+                        stroke="#7cbd76"
+                        stroke-width="6"
+                    />
+
+                    <path
+                        d="M45 75 L65 95 L108 51"
+                        fill="none"
+                        stroke="#7cbd76"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div class="conteudo">
+
+                <h1>Senha alterada com sucesso!</h1>
+
+                <p class="descricao">
+                    Sua senha foi atualizada com sucesso.<br>
+                    Agora você já pode fazer login novamente.
+                </p>
+
+                <button onclick="window.location.href='login.html'">
+                    Fazer login
+                </button>
+
+            </div>
+
+        </main>
+
+        <!-- RODAPÉ -->
+        <footer>
+
+            <span>♧ Feito para estudantes</span>
+
+            <span>♧ Seus dados seguros</span>
+
+            <span>♡ 100% gratuito</span>
+
+            <span class="marca">Estuda +</span>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
