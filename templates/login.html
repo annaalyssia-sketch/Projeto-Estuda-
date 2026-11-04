@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Estuda+</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+
+        <div class="marca">
+            <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
+            <h2>Estuda+</h2>
+        </div>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/cronograma">Cronograma</a>
+            <a href="/materiais">Materiais</a>
+            <a href="/dicas">Dicas</a>
+            <a href="/sobre">Sobre</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="painel-laranja">
+
+            <img src="{{ url_for('static', filename='logo (2).png') }}" alt="Estuda+">
+
+        </section>
+
+        <section class="painel-login">
+
+            <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote Estuda+">
+
+            <h2>Bem-vindo(a)!</h2>
+
+            <p>Faça login para continuar sua jornada de estudos.</p>
+
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensagem in mensagens %}
+                    <p>{{ mensagem }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <br><br>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" required>
+
+                <br><br>
+
+                <input type="checkbox" name="lembrar">
+                <label>Lembrar de mim</label>
+
+                <br><br>
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <p>Esqueceu sua senha? <a href="/recuperar-senha">Clique aqui</a></p>
+
+            <p>Não possui conta? <a href="/cadastro">Crie sua conta</a></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>♧ Feito para estudantes</p>
+        <p>♧ Seus dados seguros</p>
+        <p>♡ 100% gratuito</p>
+        <p>Estuda+</p>
+    </footer>
+
+</body>
+</html>

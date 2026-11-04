@@ -1,0 +1,230 @@
+
+/* Configurações gerais */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #fbf2e9;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+/* Logo e nome do Estuda+ */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.marca h2 {
+    color: #352519;
+    font-size: 32px;
+    margin: 0;
+}
+
+/* Menu */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #17120f;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #ff781e;
+}
+
+/* Área principal */
+main {
+    display: flex;
+    width: 80%;
+    max-width: 1100px;
+    margin: 65px auto 90px;
+    min-height: 455px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Painel laranja */
+.painel-laranja {
+    background-color: #ce8046;
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #352519;
+}
+
+/* Imagem grande do painel laranja */
+.painel-laranja img {
+    width: 65%;
+    max-width: 350px;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* Título do painel laranja */
+.painel-laranja h1 {
+    font-size: 55px;
+    margin: 5px;
+    color: #352519;
+}
+
+/* Painel de login */
+.painel-login {
+    background-color: #fbf0e7;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Imagem pequena do login */
+.painel-login img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* Título do login */
+.painel-login h2 {
+    color: #382719;
+    font-size: 25px;
+    margin: 5px;
+}
+
+/* Texto de apresentação */
+.painel-login p {
+    font-size: 12px;
+    color: #333;
+    text-align: center;
+}
+
+/* Formulário */
+form {
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Textos dos campos */
+form label {
+    font-size: 12px;
+    color: #333;
+}
+
+/* Campos de e-mail e senha */
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: transparent;
+}
+
+/* Lembrar de mim */
+form input[type="checkbox"] {
+    accent-color: #ff781e;
+}
+
+/* Botão entrar */
+form button {
+    width: 100%;
+    height: 40px;
+    background-color: #ff781e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+form button:hover {
+    background-color: #e96813;
+}
+
+/* Links */
+.painel-login a {
+    color: #f47721;
+    text-decoration: none;
+}
+
+.painel-login a:hover {
+    text-decoration: underline;
+}
+
+/* Rodapé */
+footer {
+    background-color: #fbf5ec;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px;
+}
+
+footer p {
+    color: #d66e2a;
+    font-size: 14px;
+}
+
+/* Telas menores */
+@media (max-width: 700px) {
+
+    header {
+        height: auto;
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        width: 95%;
+        flex-direction: column;
+        margin: 30px auto;
+    }
+
+    .painel-laranja,
+    .painel-login {
+        width: 100%;
+        min-height: 350px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+    }
+}
