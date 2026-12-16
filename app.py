@@ -1,20 +1,21 @@
 
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, redirect, url_for, render_template
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager, UserMixin, login_user, logout_user
-from werkzeug.security import check_password_hash
-
+from flask_login import LoginManager, UserMixin
 
 app = Flask(__name__)
 
+# Configurações
 app.config["SECRET_KEY"] = "estuda-chave-secreta"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///estuda.db"
 
+# Banco de dados
 db = SQLAlchemy(app)
 
+# Configuração do Flask-Login
 login_manager = LoginManager()
 login_manager.init_app(app)
-login_manager.login_view = "login"
+login_manager.login_view = "auth.login"
 
 
 # Modelo de usuário
@@ -30,76 +31,18 @@ class Usuario(UserMixin, db.Model):
 def carregar_usuario(usuario_id):
     return db.session.get(Usuario, int(usuario_id))
 
+
+# Registrar o Blueprint de autenticação
+from auth import criar_blueprint_auth
+
+auth = criar_blueprint_auth(Usuario)
+app.register_blueprint(auth)
+
+
 # Página inicial
 @app.route("/")
 def inicio():
-    return redirect(url_for("login"))
-
-
-# Página de login
-@app.route("/login", methods=["GET", "POST"])
-def login():
-
-    if request.method == "POST":
-
-        email = request.form["email"]
-        senha = request.form["senha"]
-
-        usuario = Usuario.query.filter_by(email=email).first()
-
-        if usuario and check_password_hash(usuario.senha, senha):
-
-            login_user(usuario)
-
-            flash("Login realizado com sucesso!")
-
-            return redirect(url_for("inicio"))
-
-        else:
-            flash("E-mail ou senha incorretos!")
-
-    return render_template("login.html")
-
-# Página de esqueceu senha 
-@app.route("/esqueceu-senha")
-def esqueceu_senha():
-    return render_template("esqueceu_senha.html")
-
-# Página de logout
-@app.route("/logout", methods=["GET", "POST"])
-def logout():
-    if request.method == "POST":
-        logout_user()
-        return redirect(url_for("login"))
-    return render_template("logout.html")
-
-# Página de senha alterada
-@app.route("/senha_alterada")
-def senha_alterada():
-    return render_template("senha_alterada.html")
-
-# Redefinir senha 
-@app.route("/redefinir_senha", methods = ["GET", "POST"])
-def redefinir_senha():
-    if request.method == "POST":
-        senha = request.form.get("senha")
-        confirmar_senha = request.form.get("confirmar_senha")
-
-        if senha != confirmar_senha:
-            flash("As senhas não são iguais.", "erro")
-            return redirect(url_for("redefinir_senha"))
-
-        if len(senha) < 8:
-            flash("A senha precisa ter pelo menos 8 caracteres.", "erro")
-            return redirect(url_for("redefinir_senha"))
-        return redirect(url_for("senha_alterada"))
-    return render_template("redefinir_senha.html")
-
-# Página de cadastro
-@app.route("/cadastro", methods=["GET", "POST"])
-def cadastro():
-    return render_template("cadastro.html")
-
+    return render_template("inicial.html")
 
 
 # Criar tabelas

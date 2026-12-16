@@ -47,7 +47,7 @@
                 {% endfor %}
             {% endwith %}
 
-            <form method="POST" action="{{ url_for('login') }}">
+            <form method="POST" action="{{ url_for('auth.login') }}">
 
                 <label for="email">E-mail:</label>
                 <input type="email" id="email" name="email" required>
@@ -68,8 +68,8 @@
 
             </form>
 
-            <p>Esqueceu sua senha? <a href="{{ url_for('esqueceu_senha') }}">Clique aqui</a></p>
-            <p>Não possui conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a></p>
+            <p>Esqueceu sua senha? <a href="{{ url_for('auth.esqueceu_senha') }}">Clique aqui</a></p>
+            <p>Não possui conta? <a href="{{ url_for('auth.cadastro') }}">Cadastre-se</a></p>
 
         </section>
 

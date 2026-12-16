@@ -1,0 +1,444 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffdf9;
+    color: #29231f;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* CABEÇALHO */
+.cabecalho {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 5%;
+    background-color: #fbf2e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+/* LOGO */
+.cabecalho .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #352519;
+    font-size: 26px;
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.cabecalho .logo img {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+    border: 1px solid #b98c62;
+    padding: 2px;
+    background-color: #fffaf2;
+    flex-shrink: 0;
+}
+
+.mais {
+    color: #c87945;
+}
+
+/* MENU */
+.cabecalho .menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: nowrap;
+}
+
+.cabecalho .menu a {
+    color: #29231f;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.cabecalho .menu a:hover,
+.cabecalho .menu .ativo {
+    color: #c87945;
+    text-decoration: underline;
+}
+
+/* BOTÃO ENTRAR */
+.cabecalho .botao-entrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #c87945;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.botao-entrar:hover {
+    background-color: #a95f31;
+}
+
+
+/* BANNER PRINCIPAL */
+.banner {
+    background-color: #fbf2e9;
+    min-height: 340px;
+    padding: 50px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.banner-texto {
+    max-width: 480px;
+}
+
+.banner-texto h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.banner-texto h1 span {
+    color: #c87945;
+}
+
+.banner-texto p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    color: #51473f;
+}
+
+.botao-principal,
+.botao-secundario {
+    display: block;
+    width: 230px;
+    text-align: center;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.botao-principal {
+    background-color: #c87945;
+    color: white;
+}
+
+.botao-principal:hover {
+    background-color: #a95f31;
+}
+
+.botao-secundario {
+    border: 2px solid #c87945;
+    color: #c87945;
+}
+
+.botao-secundario:hover {
+    background-color: #f5e5d7;
+}
+
+
+/* ILUSTRAÇÃO DO BANNER */
+.banner-imagem {
+    width: 48%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.livros {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transform: rotate(-7deg);
+    margin-right: -15px;
+    margin-top: 85px;
+    z-index: 2;
+}
+
+.livro {
+    width: 145px;
+    height: 35px;
+    border-radius: 8px;
+    box-shadow: 0 5px 5px #00000020;
+}
+
+.livro-1 {
+    background-color: #d77c2e;
+}
+
+.livro-2 {
+    background-color: #52633b;
+}
+
+.livro-3 {
+    background-color: #e9d0a7;
+}
+
+.calendario {
+    background-color: #fffaf2;
+    border: 2px solid #d9c6a9;
+    border-radius: 12px;
+    width: 230px;
+    height: 220px;
+    padding: 20px;
+    text-align: center;
+    transform: rotate(5deg);
+    box-shadow: 0 8px 15px #00000015;
+}
+
+.argolas {
+    color: #a77b50;
+    letter-spacing: 4px;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.calendario h2 {
+    font-size: 15px;
+    color: #795438;
+    margin-bottom: 18px;
+}
+
+.dias,
+.tarefas {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+}
+
+.dias span {
+    font-size: 9px;
+    color: #795438;
+    font-weight: bold;
+}
+
+.tarefas {
+    margin-top: 10px;
+}
+
+.tarefas span {
+    background-color: #f1e4d2;
+    height: 23px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: white;
+}
+
+.tarefas span:nth-child(3n) {
+    background-color: #d17c42;
+}
+
+.lapis {
+    position: absolute;
+    bottom: 0;
+    left: 30%;
+    font-size: 30px;
+}
+
+.planta {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    font-size: 55px;
+}
+
+
+/* CARTÕES DE RECURSOS */
+.recursos {
+    padding: 45px 5%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.cartao {
+    background-color: white;
+    border: 2px solid #f5e9da;
+    border-radius: 12px;
+    padding: 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 105px;
+}
+
+.icone {
+    background-color: #fbf0e5;
+    color: #c87945;
+    min-width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.cartao h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.cartao p {
+    font-size: 10px;
+    line-height: 1.4;
+    color: #71665e;
+}
+
+
+/* DESTAQUE */
+.destaque {
+    background-color: #fbede3;
+    margin: 0 4% 40px;
+    padding: 25px 5%;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.destaque div {
+    border-left: 3px solid #c87945;
+    padding-left: 15px;
+}
+
+.destaque h2 {
+    font-size: 21px;
+}
+
+.destaque h2 span {
+    color: #c87945;
+}
+
+.botao-destaque {
+    background-color: #c87945;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 7px;
+}
+
+.botao-destaque:hover {
+    background-color: #a95f31;
+}
+
+
+/* RODAPÉ */
+.rodape {
+    background-color: #fbf2e9;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #b47b4f;
+    font-size: 12px;
+}
+
+.rodape span {
+    color: #352519;
+}
+
+
+/* ADAPTAÇÃO PARA TELAS MENORES */
+@media (max-width: 800px) {
+
+    .cabecalho {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .cabecalho .menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .banner-texto {
+        max-width: 100%;
+    }
+
+    .botao-principal,
+    .botao-secundario {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .banner-imagem {
+        width: 100%;
+    }
+
+    .recursos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destaque {
+        gap: 20px;
+    }
+
+    .rodape {
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+}
+
+
+/* CELULARES MENORES */
+@media (max-width: 500px) {
+
+    .banner-texto h1 {
+        font-size: 28px;
+    }
+
+    .recursos {
+        grid-template-columns: 1fr;
+    }
+
+    .destaque {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .destaque div {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+}

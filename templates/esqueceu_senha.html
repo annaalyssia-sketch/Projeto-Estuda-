@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Esqueceu senha</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='esqueceu_senha.css') }}">
 </head>
 
@@ -12,13 +13,13 @@
     <div class="pagina">
 
         <header>
-             <div class="logo">
+            <div class="logo">
                 <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
                 <h2>estuda<span>+</span></h2>
             </div>
 
             <nav>
-                <a href="#">Início</a>
+                <a href="{{ url_for('inicio') }}">Início</a>
                 <a href="#">Cronograma</a>
                 <a href="#">Materiais</a>
                 <a href="#">Dicas</a>
@@ -27,20 +28,22 @@
         </header>
 
         <main>
-            <div class="ilustracao">
-                <img src="{{ url_for('static', filename='esqueceu_senha.png') }}" alt="Mascote esqueceu_senha">
 
+            <div class="ilustracao">
+                <img src="{{ url_for('static', filename='esqueceu_senha.png') }}" alt="Mascote esqueceu senha">
             </div>
 
             <div class="conteudo">
-                <h2>Esqueceu sua senha ?</h2>
+
+                <h2>Esqueceu sua senha?</h2>
 
                 <p class="descricao">
                     Digite seu e-mail e enviaremos um link para
                     você redefinir sua senha.
                 </p>
 
-                <form action="#" method="post">
+                <form method="POST" >
+
                     <div class="campo">
                         <span>✉</span>
 
@@ -53,19 +56,22 @@
                     </div>
 
                     <button type="submit">Enviar link</button>
+
                 </form>
 
-                <a href="{{ url_for('login') }}" class="voltar">
+                <a href="{{ url_for('auth.login') }}" class="voltar">
                     ⟵ Voltar ao login
                 </a>
+
             </div>
+
         </main>
 
         <footer>
             <span>♧ Feito para estudantes</span>
             <span>♢ Seus dados seguros</span>
             <span>♡ 100% gratuito</span>
-            <span >Estuda +</span>
+            <span>Estuda +</span>
         </footer>
 
     </div>

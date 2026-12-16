@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estuda+ | Página Inicial</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='inicial.css') }}">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    
+<header class="cabecalho">
+
+    <a href="/" class="logo">
+        <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
+        <span>estuda<span class="mais">+</span></span>
+    </a>
+
+    <nav class="menu">
+        <a href="/" class="ativo">Início</a>
+        <a href="/cronograma">Cronograma</a>
+        <a href="/materiais">Materiais</a>
+        <a href="/dicas">Dicas</a>
+        <a href="/sobre">Sobre</a>
+    </nav>
+
+    <a href="{{ url_for('auth.login') }}" class="botao-entrar">
+        ♙ Entrar
+    </a>
+
+</header>
+
+
+    <!-- BANNER PRINCIPAL -->
+    <main>
+        <section class="banner">
+
+            <div class="banner-texto">
+                <h1>
+                    Organize seus estudos.<br>
+                    Alcance seus <span>sonhos.</span>
+                </h1>
+
+                <p>
+                    Planeje, acompanhe e evolua com o Estuda+,
+                    a plataforma feita para estudantes que querem ir além.
+                </p>
+
+                <a href="/cronograma" class="botao-principal">
+                    ▦ Criar meu cronograma
+                </a>
+
+                <a href="#recursos" class="botao-secundario">
+                    ▶ Como funciona
+                </a>
+            </div>
+
+            <div class="banner-imagem">
+                <div class="livros">
+                    <div class="livro livro-1"></div>
+                    <div class="livro livro-2"></div>
+                    <div class="livro livro-3"></div>
+                </div>
+
+                <div class="calendario">
+                    <div class="argolas">○ ○ ○ ○ ○ ○</div>
+                    <h2>Meu planejamento</h2>
+
+                    <div class="dias">
+                        <span>SEG</span>
+                        <span>TER</span>
+                        <span>QUA</span>
+                        <span>QUI</span>
+                        <span>SEX</span>
+                        <span>SÁB</span>
+                    </div>
+
+                    <div class="tarefas">
+                        <span>✓</span>
+                        <span></span>
+                        <span>✓</span>
+                        <span></span>
+                        <span>✓</span>
+                        <span></span>
+                        <span></span>
+                        <span>✓</span>
+                        <span></span>
+                        <span>✓</span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="lapis">✏️</div>
+                <div class="planta">🪴</div>
+            </div>
+
+        </section>
+
+
+        <!-- RECURSOS -->
+        <section class="recursos" id="recursos">
+
+            <div class="cartao">
+                <div class="icone">▦</div>
+                <div>
+                    <h3>Cronograma inteligente</h3>
+                    <p>Monte seu plano de estudos personalizado de forma simples e visual.</p>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <div class="icone">▤</div>
+                <div>
+                    <h3>Materiais organizados</h3>
+                    <p>Tenha acesso rápido aos seus materiais e não fique para trás.</p>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <div class="icone">▥</div>
+                <div>
+                    <h3>Acompanhe seu progresso</h3>
+                    <p>Veja sua evolução e mantenha a motivação sempre em alta.</p>
+                </div>
+            </div>
+
+            <div class="cartao">
+                <div class="icone">♧</div>
+                <div>
+                    <h3>Dicas que fazem a diferença</h3>
+                    <p>Conteúdos e dicas para tornar seus estudos mais eficientes.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DESTAQUE -->
+        <section class="destaque">
+            <div>
+                <h2>Disciplina hoje</h2>
+                <h2><span>sucesso</span> amanhã!</h2>
+            </div>
+
+            <a href="{{ url_for('auth.cadastro') }}" class="botao-destaque">Começar agora </a>
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div>♧ Feito para estudantes</div>
+        <div>♢ Seus dados seguros</div>
+        <div>♡ 100% gratuito</div>
+        <span>Estuda +</span>
+    </footer>
+
+</body>
+</html>
