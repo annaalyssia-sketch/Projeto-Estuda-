@@ -4,6 +4,7 @@ from flask_login import login_user, logout_user
 from werkzeug.security import check_password_hash
 
 
+
 def criar_blueprint_auth(Usuario):
     auth = Blueprint("auth", __name__)
 
