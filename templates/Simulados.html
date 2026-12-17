@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulados - Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='simulados.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('tela_principal') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span>Cronograma</span>
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="{{ url_for('simulados') }}" class="ativo">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span>Desempenho</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Metas</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Dicas de estudo</span>
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="#">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>Ajuda</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <!-- BARRA SUPERIOR -->
+        <header class="topo">
+
+            <div class="titulo-topo">
+                <a href="{{ url_for('tela_principal') }}" class="voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h2>Simulados</h2>
+            </div>
+
+            <div class="icones-topo">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+
+        </header>
+
+        <!-- ÁREA DOS SIMULADOS -->
+        <section class="area-simulados">
+
+            <div class="cabecalho-simulados">
+                <span class="icone-alvo">🎯</span>
+                <h1>Simulados</h1>
+            </div>
+
+            <div class="lista-simulados">
+
+                <!-- MATEMÁTICA -->
+                <a href="#" class="simulado">
+
+                    <i class="fa-regular fa-clipboard icone-prova"></i>
+
+                    <div class="informacoes">
+                        <h2>Simulado de Matemática</h2>
+                        <p>Questão 1 de 10 • 1ª série do Ensino Médio</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right seta"></i>
+
+                </a>
+
+                <!-- FÍSICA -->
+                <a href="#" class="simulado">
+
+                    <i class="fa-regular fa-clipboard icone-prova"></i>
+
+                    <div class="informacoes">
+                        <h2>Simulado de Física</h2>
+                        <p>Questão 1 de 10 • 1ª série do Ensino Médio</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right seta"></i>
+
+                </a>
+
+                <!-- PORTUGUÊS -->
+                <a href="#" class="simulado">
+
+                    <i class="fa-regular fa-clipboard icone-prova"></i>
+
+                    <div class="informacoes">
+                        <h2>Simulado de português</h2>
+                        <p>Questão 1 de 10 • 1ª série do Ensino Médio</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right seta"></i>
+
+                </a>
+
+                <!-- INGLÊS -->
+                <a href="#" class="simulado">
+
+                    <i class="fa-regular fa-clipboard icone-prova"></i>
+
+                    <div class="informacoes">
+                        <h2>Simulado de inglês</h2>
+                        <p>Questão 1 de 10 • 1ª série do Ensino Médio</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right seta"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

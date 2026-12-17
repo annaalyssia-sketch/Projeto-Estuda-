@@ -13,9 +13,7 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <div class="logo-mascote">🐿️</div>
-            <h1>estuda<span>+</span></h1>
-            <small>APRENDA • EVOLUA • CONQUISTE</small>
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
         </div>
 
         <nav>
@@ -196,7 +194,11 @@
 
                 <section class="painel-card dica-card">
                     <h3>♧ &nbsp; Dica do dia</h3>
-                    <div class="mascote-dica">🐿️ 📖</div>
+                    <div class="mascote-dica">
+                        <img class="imagem-cronograma"
+                            src="{{ url_for('static', filename='icone_cronograma.png') }}"
+                            alt="Mascote cronograma">
+                    </div>
                     <p>
                         Planejar é o primeiro passo para a consistência!
                         Monte seu cronograma semanalmente e ajuste sempre que precisar.

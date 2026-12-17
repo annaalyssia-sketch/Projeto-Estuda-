@@ -1,3 +1,4 @@
+
 from flask import Flask, redirect, url_for, render_template, request, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, current_user
@@ -24,6 +25,7 @@ class Usuario(UserMixin, db.Model):
     email = db.Column(db.String(150), unique=True, nullable=False)
     senha = db.Column(db.String(255), nullable=False)
 
+
 # Modelo do cronograma
 class Cronograma(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -46,6 +48,7 @@ class Atividade(db.Model):
     horario_inicio = db.Column(db.String(10))
     horario_fim = db.Column(db.String(10))
 
+
 # Buscar usuário pelo ID
 @login_manager.user_loader
 def carregar_usuario(usuario_id):
@@ -58,7 +61,21 @@ from auth import criar_blueprint_auth
 auth = criar_blueprint_auth(Usuario)
 app.register_blueprint(auth)
 
-# Página principal do cronograma
+
+# Página inicial - primeiro acesso ao Estuda+
+@app.route("/")
+def inicio():
+    return render_template("inicial.html")
+
+
+# Tela principal 
+@app.route("/tela_principal")
+@login_required
+def tela_principal():
+    return render_template("tela_principal.html")
+
+
+# Página do cronograma
 @app.route("/cronograma")
 @login_required
 def cronograma():
@@ -140,12 +157,20 @@ def excluir_cronograma(id):
     flash("Cronograma excluído com sucesso!")
     return redirect(url_for("cronograma"))
 
+@app.route("/materias")
+@login_required
+def materias():
+    return render_template("materias.html")
 
-# Página inicial
-@app.route("/")
-def inicio():
-    return render_template("inicial.html")
+@app.route("/simulados")
+@login_required
+def simulados():
+    return render_template("simulados.html")
 
+@app.route("/desempenho")
+@login_required
+def desempenho():
+    return render_template("desempenho.html")
 
 # Criar tabelas
 with app.app_context():

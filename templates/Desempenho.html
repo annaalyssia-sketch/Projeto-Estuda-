@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desempenho - Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='desempenho.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('tela_principal') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span>Cronograma</span>
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="{{ url_for('simulados') }}">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="{{ url_for('desempenho') }}" class="ativo">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span>Desempenho</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Metas</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Dicas de estudo</span>
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="#">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>Ajuda</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <!-- BARRA SUPERIOR -->
+        <header class="topo">
+
+            <div class="titulo-topo">
+                <a href="{{ url_for('tela_principal') }}" class="voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h2>Desempenho</h2>
+            </div>
+
+            <div class="icones-topo">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+
+        </header>
+
+        <!-- ÁREA DE DESEMPENHO -->
+        <section class="area-desempenho">
+
+            <div class="cabecalho-desempenho">
+
+                <i class="fa-solid fa-chart-simple icone-grafico"></i>
+
+                <div>
+                    <h1>Desempenho</h1>
+                    <p>Veja como está o seu progresso nos estudos.</p>
+                </div>
+
+            </div>
+
+            <!-- CARTÕES DE RESULTADOS -->
+            <div class="cartoes">
+
+                <div class="cartao">
+                    <div class="cartao-titulo">
+                        <i class="fa-solid fa-certificate icone-verde"></i>
+                        <span>Simulados concluídos</span>
+                    </div>
+
+                    <strong>5</strong>
+                </div>
+
+                <div class="cartao">
+                    <div class="cartao-titulo">
+                        <i class="fa-regular fa-book-open icone-laranja"></i>
+                        <span>Questões corretas</span>
+                    </div>
+
+                    <strong>5</strong>
+                </div>
+
+                <div class="cartao">
+                    <div class="cartao-titulo">
+                        <i class="fa-regular fa-clock icone-rosa"></i>
+                        <span>Tempo médio</span>
+                    </div>
+
+                    <strong class="tempo">18m 32s</strong>
+                </div>
+
+                <div class="cartao">
+                    <div class="cartao-titulo">
+                        <i class="fa-solid fa-chart-column icone-roxo"></i>
+                        <span>Sua evolução</span>
+                    </div>
+
+                    <strong class="tempo">+12%h</strong>
+                </div>
+
+            </div>
+
+            <!-- DESEMPENHO POR DISCIPLINA -->
+            <div class="painel-disciplinas">
+
+                <div class="titulo-painel">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h2>Desempenho por disciplina</h2>
+                </div>
+
+                <div class="cabecalho-tabela">
+                    <span>Disciplina</span>
+                    <span>Acertos</span>
+                    <span></span>
+                </div>
+
+                <div class="linha-disciplina">
+                    <span class="nome-disciplina">Português</span>
+                    <span class="porcentagem">77%</span>
+                    <div class="barra">
+                        <div class="progresso" style="width: 77%;"></div>
+                    </div>
+                </div>
+
+                <div class="linha-disciplina">
+                    <span class="nome-disciplina">Matemática</span>
+                    <span class="porcentagem">64%</span>
+                    <div class="barra">
+                        <div class="progresso" style="width: 64%;"></div>
+                    </div>
+                </div>
+
+                <div class="linha-disciplina">
+                    <span class="nome-disciplina">Biologia</span>
+                    <span class="porcentagem">63%</span>
+                    <div class="barra">
+                        <div class="progresso" style="width: 63%;"></div>
+                    </div>
+                </div>
+
+                <div class="linha-disciplina">
+                    <span class="nome-disciplina">História</span>
+                    <span class="porcentagem">73%</span>
+                    <div class="barra">
+                        <div class="progresso" style="width: 73%;"></div>
+                    </div>
+                </div>
+
+                <div class="linha-disciplina">
+                    <span class="nome-disciplina">Inglês</span>
+                    <span class="porcentagem">80%</span>
+                    <div class="barra">
+                        <div class="progresso" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

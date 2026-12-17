@@ -1,0 +1,360 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f0e9;
+    color: #171717;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+.sidebar {
+    width: 215px;
+    min-width: 215px;
+    background-color: #fbf2e8;
+    border-right: 1px solid #d4c9bd;
+    padding: 25px 12px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.logo img {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    color: #171717;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.menu a i {
+    width: 17px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.menu a:hover {
+    background-color: #f8e8d6;
+}
+
+.menu a.ativo {
+    background-color: #ffead3;
+    color: #bd7943;
+    border: 1px solid #d9a477;
+}
+
+.categoria {
+    color: #8d8983;
+    font-size: 11px;
+    margin: 10px 10px 4px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    background-color: #fffdfb;
+}
+
+/* BARRA SUPERIOR */
+.topo {
+    height: 70px;
+    background-color: #fbf2e8;
+    border-bottom: 1px solid #d4c9bd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.titulo-topo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.titulo-topo h2 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.voltar {
+    color: #171717;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.icones-topo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 21px;
+    color: #292929;
+}
+
+/* ÁREA DAS MATÉRIAS */
+.area-materias {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.cabecalho-materias {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 10px;
+}
+
+.cabecalho-materias h1 {
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.icone-livro {
+    font-size: 65px;
+    color: #c47c4d;
+}
+
+.descricao {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 23px;
+}
+
+/* CAMPO DE PESQUISA */
+.campo-busca {
+    width: 100%;
+    height: 58px;
+    border: 1px solid #aaa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 22px;
+    margin-bottom: 14px;
+}
+
+.campo-busca i {
+    font-size: 27px;
+    color: #292929;
+}
+
+.campo-busca input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 23px;
+    color: #292929;
+}
+
+.campo-busca input::placeholder {
+    color: #777;
+}
+
+/* LISTA DE MATÉRIAS */
+.lista-materias {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.materia {
+    width: 100%;
+    min-height: 85px;
+    border: 1px solid #aaa;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    text-decoration: none;
+    color: #111;
+    transition: 0.2s;
+}
+
+.materia:hover {
+    background-color: #fff8f0;
+    border-color: #c47c4d;
+}
+
+.icone-materia {
+    width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-right: 32px;
+}
+
+.portugues {
+    color: #65764d;
+}
+
+.historia {
+    color: #8c773b;
+}
+
+.biologia {
+    color: #82965b;
+}
+
+.ingles {
+    color: #66815a;
+}
+
+.nome-materia {
+    font-size: 29px;
+}
+
+.seta {
+    margin-left: auto;
+    font-size: 37px;
+    color: #292929;
+}
+
+.mensagem-vazia {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 16px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 750px) {
+    .sidebar {
+        width: 170px;
+        min-width: 170px;
+        padding: 20px 8px;
+    }
+
+    .logo img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .topo {
+        padding: 0 18px;
+    }
+
+    .area-materias {
+        margin-top: 25px;
+        padding: 0 18px;
+    }
+
+    .cabecalho-materias h1 {
+        font-size: 30px;
+    }
+
+    .icone-livro {
+        font-size: 50px;
+    }
+
+    .descricao {
+        font-size: 19px;
+    }
+
+    .nome-materia {
+        font-size: 22px;
+    }
+
+    .materia {
+        min-height: 75px;
+    }
+}
+
+@media (max-width: 520px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 15px 5px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .menu a span,
+    .categoria {
+        display: none;
+    }
+
+    .menu a i {
+        font-size: 19px;
+    }
+
+    .titulo-topo h2 {
+        font-size: 18px;
+    }
+
+    .icones-topo {
+        gap: 10px;
+        font-size: 17px;
+    }
+
+    .cabecalho-materias {
+        gap: 15px;
+    }
+
+    .cabecalho-materias h1 {
+        font-size: 27px;
+    }
+
+    .icone-livro {
+        font-size: 43px;
+    }
+
+    .nome-materia {
+        font-size: 19px;
+    }
+
+    .icone-materia {
+        margin-right: 15px;
+        font-size: 27px;
+    }
+
+    .seta {
+        font-size: 25px;
+    }
+
+    .campo-busca input {
+        font-size: 17px;
+    }
+}

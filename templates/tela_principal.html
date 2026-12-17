@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estuda+ | Tela Principal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_principal.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
+        </div>
+
+        <nav>
+            <a href="#" class="ativo">
+                <i class="fa-solid fa-house"></i> Início
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}"> <i class="fa-solid fa-calendar-days"></i> Cronograma</a>
+            <a href="{{ url_for('materias') }}"> <i class="fa-solid fa-calendar-days"></i> Materias</a>
+            <a href="{{ url_for('simulados') }}"> <i class="fa-solid fa-calendar-days"></i> Simulados</a>
+            <a href="{{ url_for('desempenho') }}"> <i class="fa-solid fa-calendar-days"></i> Desempenho</a>
+            <a href="#"><i class="fa-solid fa-crosshairs"></i> Metas</a>
+            <a href="#"><i class="fa-regular fa-lightbulb"></i> Dicas de estudo</a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="#"><i class="fa-regular fa-user"></i> Perfil</a>
+            <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+            <a href="#"><i class="fa-regular fa-circle-question"></i> Ajuda</a>
+        </nav>
+
+        <a href="{{ url_for('auth.logout') }}" class="sair">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </a>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>Estuda +</h2>
+
+            <div class="top-actions">
+
+                <div class="pesquisa">
+                    <input type="text" placeholder="Buscar algo...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard">
+
+            <section class="conteudo">
+
+                <!-- BOAS-VINDAS -->
+                <div class="boas-vindas">
+
+                    <div>
+                        <h2>Olá, {{ current_user.nome }}!</h2>
+
+                        <p>
+                            Cada pequeno passo te aproxima<br>
+                            dos seus <span>grandes objetivos.</span>
+                        </p>
+                    </div>
+
+                    <div class="mensagem">
+                        <p>
+                            Disciplina hoje,<br>
+                            <span>liberdade amanhã!</span>
+                        </p>
+
+                    <div class="mascote-pequeno">
+                        <img src="{{ url_for('static', filename='mascote.png') }}" alt="Mascote Estuda+">
+                    </div>
+                    </div>
+
+                </div>
+
+                <!-- INDICADORES -->
+                <div class="indicadores">
+
+                    <div class="indicador xp">
+
+                        <div class="indicador-titulo">
+                            <span>🏅</span>
+
+                            <div>
+                                <strong>1.320 XP</strong>
+                                <small>XP atual</small>
+                            </div>
+                        </div>
+
+                        <div class="barra">
+                            <span style="width:70%"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="indicador nivel">
+
+                        <div class="indicador-titulo">
+                            <span>🎓</span>
+
+                            <div>
+                                <strong>Nível 12</strong>
+                                <small>Seu nível</small>
+                            </div>
+                        </div>
+
+                        <div class="barra">
+                            <span style="width:60%"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="indicador sequencia">
+
+                        <div class="indicador-titulo">
+                            <span>🔥</span>
+
+                            <div>
+                                <strong>9 dias</strong>
+                                <small>Sequência</small>
+                            </div>
+                        </div>
+
+                        <div class="barra">
+                            <span style="width:75%"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="indicador ranking">
+
+                        <div class="indicador-titulo">
+                            <span>🎯</span>
+
+                            <div>
+                                <strong># 10</strong>
+                                <small>Ranking geral</small>
+                            </div>
+                        </div>
+
+                        <div class="mini-grafico">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PROGRESSO DOS ESTUDOS -->
+                <div class="titulo-secao">
+
+                    <h2>Seu progresso de estudos</h2>
+
+                    <p>Continue evoluindo e chegue mais longe</p>
+
+                </div>
+
+                <div class="progresso">
+
+                    <!-- MATEMÁTICA -->
+                    <div class="card matematica">
+
+                        <h2>Matemática</h2>
+
+                        <p>Funções e equações</p>
+
+                        <div class="progresso-barra">
+                            <span style="width:75%"></span>
+                        </div>
+
+                        <div class="porcentagem">75%</div>
+
+                        <p class="aulas">
+                            6 de 10 aulas concluídas
+                        </p>
+
+                        <div class="livros">
+
+                            📚
+
+                            <button>Continuar estudando</button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OUTRAS MATÉRIAS -->
+                    <div class="card materias">
+
+                        <div class="materia">
+
+                            <span>📖</span>
+
+                            <div>
+                                <strong>Português</strong>
+
+                                <div class="progresso-barra">
+                                    <span style="width:75%"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="materia">
+
+                            <span>🏛️</span>
+
+                            <div>
+                                <strong>História</strong>
+
+                                <div class="progresso-barra">
+                                    <span style="width:75%"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="materia">
+
+                            <span>🌿</span>
+
+                            <div>
+                                <strong>Biologia</strong>
+
+                                <div class="progresso-barra">
+                                    <span style="width:75%"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="materia">
+
+                            <span>🔠</span>
+
+                            <div>
+                                <strong>Inglês</strong>
+
+                                <div class="progresso-barra">
+                                    <span style="width:75%"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <a href="#" class="ver-cursos">
+                            Ver todos os cursos ❯
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LATERAL DIREITA -->
+            <aside class="lateral">
+
+                <!-- CALENDÁRIO -->
+                <div class="calendario">
+
+                    <h2>
+                        <i class="fa-regular fa-calendar-days"></i>
+                        Calendário
+                    </h2>
+
+                    <div class="mes">
+                        <span>❮</span>
+                        <strong>Setembro 2026</strong>
+                        <span>❯</span>
+                    </div>
+
+                    <div class="dias-semana">
+
+                        <span>D</span>
+                        <span>S</span>
+                        <span>T</span>
+                        <span>Q</span>
+                        <span>Q</span>
+                        <span>S</span>
+                        <span>S</span>
+
+                    </div>
+
+                    <div class="dias">
+
+                        <span class="fora">30</span>
+                        <span class="fora">31</span>
+                        <span>1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5</span>
+
+                        <span>6</span>
+                        <span>7</span>
+                        <span>8</span>
+                        <span>9</span>
+                        <span>10</span>
+                        <span>11</span>
+                        <span>12</span>
+
+                        <span>13</span>
+                        <span>14</span>
+                        <span>15</span>
+                        <span>16</span>
+                        <span>17</span>
+                        <span>18</span>
+                        <span>19</span>
+
+                        <span>20</span>
+                        <span>21</span>
+                        <span>22</span>
+                        <span>23</span>
+                        <span class="evento">24</span>
+                        <span>25</span>
+                        <span>26</span>
+
+                        <span>27</span>
+                        <span>28</span>
+                        <span>29</span>
+                        <span class="evento">30</span>
+
+                    </div>
+
+                    <div class="legenda">
+
+                        <span>🟢 Tarefa</span>
+                        <span>🟠 Prova</span>
+                        <span>🟡 Estudo</span>
+
+                    </div>
+
+                </div>
+
+                <!-- RANKING DA SEMANA -->
+                <div class="ranking-card">
+
+                    <div class="ranking-cabecalho">
+
+                        <h3>Ranking da semana</h3>
+
+                        <a href="#">Ver tudo</a>
+
+                    </div>
+
+                    <div class="podio">
+
+                        <div>
+                            <i class="fa-regular fa-circle-user"></i>
+                            <strong>Lucas</strong>
+                            <b>2</b>
+                        </div>
+
+                        <div class="primeiro">
+                            <i class="fa-regular fa-circle-user"></i>
+                            <strong>Ana</strong>
+                            <b>1</b>
+                        </div>
+
+                        <div>
+                            <i class="fa-regular fa-circle-user"></i>
+                            <strong>Maria</strong>
+                            <b>3</b>
+                        </div>
+
+                    </div>
+
+                    <div class="lista-ranking">
+
+                        <p>
+                            <span>4</span>
+                            👤
+                            <strong>João</strong>
+                            <b>980 xp</b>
+                        </p>
+
+                        <p>
+                            <span>5</span>
+                            👤
+                            <strong>Você</strong>
+                            <b>870 xp</b>
+                        </p>
+
+                        <p>
+                            <span>6</span>
+                            👤
+                            <strong>Pedro</strong>
+                            <b>760 xp</b>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <!-- FRASE INSPIRADORA -->
+            <div class="frase">
+
+                <span>❝</span>
+
+                <p>
+                    O sucesso é a soma de pequenos esforços repetidos dia após dia.
+                </p>
+
+                <span>❞</span>
+
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ -->
+        <footer>
+
+            <span>♙ Feito para estudantes</span>
+            <span>♧ Seus dados seguros</span>
+            <span>♡ 100% gratuito</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

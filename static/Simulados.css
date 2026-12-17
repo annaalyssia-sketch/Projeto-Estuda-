@@ -1,0 +1,291 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f0e9;
+    color: #171717;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+.sidebar {
+    width: 215px;
+    min-width: 215px;
+    background-color: #fbf2e8;
+    border-right: 1px solid #d4c9bd;
+    padding: 20px 12px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.logo img {
+    width: 145px;
+    height: 125px;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    color: #171717;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.menu a i {
+    width: 17px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.menu a:hover {
+    background-color: #f8e8d6;
+}
+
+.menu a.ativo {
+    background-color: #ffead3;
+    color: #bd7943;
+    border: 1px solid #d9a477;
+}
+
+.categoria {
+    color: #8d8983;
+    font-size: 11px;
+    margin: 10px 10px 4px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    background-color: #fffdfb;
+}
+
+/* BARRA SUPERIOR */
+.topo {
+    height: 70px;
+    background-color: #fbf2e8;
+    border-bottom: 1px solid #d4c9bd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.titulo-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.titulo-topo h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.voltar {
+    color: #171717;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.icones-topo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 19px;
+    color: #292929;
+}
+
+/* ÁREA DOS SIMULADOS */
+.area-simulados {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 30px;
+}
+
+.cabecalho-simulados {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.icone-alvo {
+    font-size: 43px;
+}
+
+.cabecalho-simulados h1 {
+    font-size: 29px;
+    font-weight: 600;
+}
+
+/* LISTA DE SIMULADOS */
+.lista-simulados {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.simulado {
+    min-height: 79px;
+    width: 100%;
+    border: 1px solid #aaa;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    text-decoration: none;
+    color: #171717;
+    transition: 0.2s;
+}
+
+.simulado:hover {
+    background-color: #fff8f0;
+    border-color: #c47c4d;
+}
+
+.icone-prova {
+    font-size: 43px;
+    color: #292929;
+    margin-right: 20px;
+}
+
+.informacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.informacoes h2 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.informacoes p {
+    font-size: 14px;
+    color: #333;
+}
+
+.seta {
+    font-size: 30px;
+    margin-left: auto;
+    color: #292929;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 170px;
+        min-width: 170px;
+        padding: 20px 8px;
+    }
+
+    .logo img {
+        width: 120px;
+        height: 110px;
+    }
+
+    .area-simulados {
+        padding: 0 18px;
+    }
+
+    .informacoes h2 {
+        font-size: 19px;
+    }
+
+    .informacoes p {
+        font-size: 12px;
+    }
+
+    .simulado {
+        padding: 12px 15px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 15px 5px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .menu a span,
+    .categoria {
+        display: none;
+    }
+
+    .menu a i {
+        font-size: 19px;
+    }
+
+    .topo {
+        padding: 0 12px;
+    }
+
+    .icones-topo {
+        gap: 10px;
+        font-size: 16px;
+    }
+
+    .cabecalho-simulados h1 {
+        font-size: 24px;
+    }
+
+    .icone-alvo {
+        font-size: 35px;
+    }
+
+    .icone-prova {
+        font-size: 32px;
+        margin-right: 12px;
+    }
+
+    .informacoes h2 {
+        font-size: 16px;
+    }
+
+    .informacoes p {
+        font-size: 10px;
+    }
+
+    .seta {
+        font-size: 22px;
+    }
+}
