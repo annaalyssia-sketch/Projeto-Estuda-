@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma | Estuda+</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cronograma.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-mascote">🐿️</div>
+            <h1>estuda<span>+</span></h1>
+            <small>APRENDA • EVOLUA • CONQUISTE</small>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('inicio') }}">⌂ &nbsp; Início</a>
+
+            <p class="menu-titulo">ESTUDOS</p>
+            <a class="ativo" href="{{ url_for('cronograma') }}">▦ &nbsp; Cronograma</a>
+            <a href="#">♧ &nbsp; Materiais</a>
+            <a href="#">◎ &nbsp; Simulados</a>
+            <a href="#">▣ &nbsp; Desempenho</a>
+            <a href="#">◇ &nbsp; Metas</a>
+            <a href="#">♡ &nbsp; Dicas de estudo</a>
+
+            <p class="menu-titulo">CONTA</p>
+            <a href="#">♙ &nbsp; Perfil</a>
+            <a href="#">⚙ &nbsp; Configurações</a>
+            <a href="#">ⓘ &nbsp; Ajuda</a>
+        </nav>
+    </aside>
+
+    <div class="conteudo">
+        <header class="topbar">
+            <h2>‹ Cronograma</h2>
+            <div class="top-icons">
+                <span>♧</span>
+                <span>☻</span>
+            </div>
+        </header>
+
+        <main class="dashboard">
+
+            <section class="area-principal">
+
+                <div class="cabecalho-cronograma">
+                    <div class="titulo-cronograma">
+                        <span class="icone-calendario">▦</span>
+                        <div>
+                            <h2>Seu cronograma</h2>
+                            <p>Organize sua semana e mantenha seus objetivos!</p>
+                        </div>
+                    </div>
+
+                    <a class="botao-contorno"
+                       href="{{ url_for('criar_cronograma') }}">
+                        + &nbsp; Criar cronograma
+                    </a>
+                </div>
+
+                {% with mensagens = get_flashed_messages() %}
+                    {% if mensagens %}
+                        {% for mensagem in mensagens %}
+                            <div class="mensagem">{{ mensagem }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% if cronogramas %}
+
+                    <div class="lista-cronogramas">
+                        {% for item in cronogramas %}
+                            <article class="cronograma-card">
+                                <div class="card-topo">
+                                    <div>
+                                        <small>CRONOGRAMA</small>
+                                        <h3>{{ item.data }}</h3>
+                                    </div>
+
+                                    <form method="POST"
+                                          action="{{ url_for('excluir_cronograma', id=item.id) }}">
+                                        <button class="botao-excluir" type="submit">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                </div>
+
+                                {% if item.lembrete %}
+                                    <p class="lembrete">♡ {{ item.lembrete }}</p>
+                                {% endif %}
+
+                                {% for atividade in item.atividades %}
+                                    <div class="atividade-item">
+                                        <span class="ponto"></span>
+                                        <div>
+                                            <strong>{{ atividade.nome }}</strong>
+                                            <p>
+                                                {{ atividade.horario_inicio or '' }}
+                                                {% if atividade.horario_fim %}
+                                                    até {{ atividade.horario_fim }}
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </article>
+                        {% endfor %}
+                    </div>
+
+                {% else %}
+
+                    <div class="estado-vazio">
+                        <div class="mascote-central">
+                            <span class="calendario-flutuante">▦</span>
+                            🐿️
+                        </div>
+
+                        <h2>Você ainda não possui cronograma</h2>
+
+                        <p>
+                            Crie seu primeiro cronograma e organize seus estudos
+                            de forma eficiente para alcançar seus objetivos!
+                        </p>
+
+                        <a class="botao-principal"
+                           href="{{ url_for('criar_cronograma') }}">
+                            + &nbsp; Criar cronograma
+                        </a>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+            <aside class="painel-direito">
+
+                <section class="painel-card">
+                    <h3>▦ &nbsp; Prévia da semana</h3>
+
+                    <div class="previa-semana">
+                        <div class="previa-topo"></div>
+
+                        {% if cronogramas %}
+                            {% for item in cronogramas[:3] %}
+                                <div class="previa-item">
+                                    <strong>{{ item.data }}</strong>
+                                    <span>{{ item.atividades|length }} atividade(s)</span>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="previa-vazia">
+                                <span>🌿</span>
+                                <p>Sua programação semanal aparece aqui após a criação.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <section class="painel-card dica-card">
+                    <h3>♧ &nbsp; Dica do dia</h3>
+                    <div class="mascote-dica">🐿️ 📖</div>
+                    <p>
+                        Planejar é o primeiro passo para a consistência!
+                        Monte seu cronograma semanalmente e ajuste sempre que precisar.
+                    </p>
+                </section>
+
+            </aside>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
