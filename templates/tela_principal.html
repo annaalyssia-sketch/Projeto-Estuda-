@@ -38,9 +38,9 @@
             <a href="{{ url_for('dicas') }}"> <i class="fa-regular fa-lightbulb"></i> <span>Dicas de estudo</span> </a>
             <p class="categoria">CONTA</p>
 
-            <a href="#"><i class="fa-regular fa-user"></i> Perfil</a>
+            <a href="{{ url_for('perfil') }}"><span>♙</span>Perfil</a>
             <a href="{{ url_for('configuracoes') }}"> <i class="fa-solid fa-gear"></i> <span>Configurações</span> </a>
-            <a href="#"><i class="fa-regular fa-circle-question"></i> Ajuda</a>
+            <a href="{{ url_for('ajuda') }}"><i class="fa-regular fa-circle-question"></i> <span>Ajuda</span> </a>
         </nav>
 
         <a href="{{ url_for('auth.logout') }}" class="sair">

@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda - Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='ajuda.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Estuda+">
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('tela_principal') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Cronograma</span>
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="{{ url_for('simulados') }}">
+                <i class="fa-regular fa-circle-check"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="{{ url_for('desempenho') }}">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Desempenho</span>
+            </a>
+
+            <a href="{{ url_for('metas') }}">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Metas</span>
+            </a>
+
+            <a href="{{ url_for('dicas') }}">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Dicas de estudo</span>
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="{{ url_for('perfil') }}">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+
+            <a href="{{ url_for('configuracoes') }}">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+
+            <a href="{{ url_for('ajuda') }}" class="ativo">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>Ajuda</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <header class="topo">
+            <div class="titulo-topo">
+                <a href="{{ url_for('tela_principal') }}" class="voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <span>Ajuda</span>
+            </div>
+
+            <div class="icones-topo">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+        </header>
+
+        <section class="area-ajuda">
+
+            <div class="titulo-pagina">
+                <i class="fa-regular fa-circle-question"></i>
+                <h1>Ajuda</h1>
+            </div>
+
+            <div class="lista-ajuda">
+
+                <div class="card-ajuda">
+                    <i class="fa-regular fa-paper-plane icone-card"></i>
+
+                    <div class="texto-card">
+                        <h2>Fale conosco</h2>
+                        <p>Envie mensagem para o suporte</p>
+                    </div>
+                </div>
+
+                <div class="card-ajuda">
+                    <i class="fa-regular fa-clipboard icone-card"></i>
+
+                    <div class="texto-card">
+                        <h2>Termos de app</h2>
+                        <p>Confira nossos termos e condições</p>
+                    </div>
+                </div>
+
+                <div class="card-ajuda">
+                    <i class="fa-solid fa-table-cells-large icone-card"></i>
+
+                    <div class="texto-card">
+                        <h2>Tutorial</h2>
+                        <p>Como usar app</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -303,72 +303,264 @@
 <script>
 
 // QUESTÕES DE MATEMÁTICA
+
+// BANCO DE QUESTÕES - NÍVEL ENEM
 const bancoQuestoes = {
 
     matematica: [
         {
-            pergunta: "Em uma loja, uma mochila custa R$ 150,00. Durante uma promoção, o estabelecimento oferece um desconto de 20%. Qual será o preço pago pelo cliente após o desconto?",
-            alternativas: ["R$ 100,00", "R$ 110,00", "R$ 120,00", "R$ 125,00", "R$ 130,00"],
+            pergunta: "Uma loja oferece 25% de desconto em um produto que custa R$ 240,00. Qual será o preço final?",
+            alternativas: ["R$ 160,00", "R$ 170,00", "R$ 180,00", "R$ 190,00", "R$ 200,00"],
             correta: 2,
-            dica: "Calcule primeiro 20% de R$ 150,00 e depois subtraia esse valor do preço original."
+            dica: "Calcule 25% de 240 e subtraia do preço original."
         },
         {
-            pergunta: "Uma pessoa percorre 180 km em 3 horas, mantendo velocidade média constante. Qual é a velocidade média desenvolvida?",
-            alternativas: ["30 km/h", "45 km/h", "50 km/h", "60 km/h", "90 km/h"],
+            pergunta: "Um automóvel percorre 360 km em 4 horas. Mantendo a mesma velocidade média, quantos quilômetros percorrerá em 6 horas?",
+            alternativas: ["450 km", "480 km", "500 km", "540 km", "600 km"],
             correta: 3,
-            dica: "Divida a distância total pelo tempo gasto no percurso."
+            dica: "Descubra a velocidade média e multiplique por 6."
         },
         {
-            pergunta: "Uma caixa-d'água possui formato de paralelepípedo retângulo, com 2 m de comprimento, 1,5 m de largura e 2 m de altura. Qual é seu volume?",
+            pergunta: "Uma caixa-d'água tem 2 m de comprimento, 1,5 m de largura e 2 m de altura. Qual é seu volume?",
             alternativas: ["4 m³", "5 m³", "6 m³", "7 m³", "8 m³"],
             correta: 2,
             dica: "Multiplique comprimento, largura e altura."
         },
         {
-            pergunta: "Uma família possui renda mensal de R$ 3.000,00 e gasta 30% desse valor com alimentação. Quanto é destinado à alimentação?",
-            alternativas: ["R$ 600,00", "R$ 750,00", "R$ 800,00", "R$ 900,00", "R$ 1.000,00"],
+            pergunta: "Uma família recebe R$ 4.000,00 mensais e utiliza 30% dessa renda para alimentação. Qual valor é destinado a esse gasto?",
+            alternativas: ["R$ 800,00", "R$ 900,00", "R$ 1.000,00", "R$ 1.200,00", "R$ 1.400,00"],
             correta: 3,
-            dica: "Transforme 30% em 0,30 e multiplique pela renda."
+            dica: "Multiplique 4.000 por 0,30."
         },
         {
-            pergunta: "Em uma escola, 40 alunos participaram de uma pesquisa. Desses, 25% preferem Matemática como disciplina favorita. Quantos alunos escolheram essa disciplina?",
-            alternativas: ["5", "8", "10", "12", "15"],
+            pergunta: "Uma escola possui 800 estudantes. Em uma pesquisa, 35% afirmaram utilizar bicicleta para chegar à escola. Quantos estudantes representam esse grupo?",
+            alternativas: ["180", "240", "280", "320", "350"],
             correta: 2,
-            dica: "25% corresponde à quarta parte de uma quantidade."
+            dica: "Calcule 35% de 800."
         },
         {
-            pergunta: "Uma escada de 5 metros está apoiada em uma parede. A base da escada está a 3 metros da parede. Qual é a altura alcançada pela escada?",
-            alternativas: ["2 metros", "3 metros", "4 metros", "5 metros", "6 metros"],
+            pergunta: "Um terreno retangular possui 20 metros de comprimento e 15 metros de largura. Qual é sua área?",
+            alternativas: ["150 m²", "200 m²", "250 m²", "300 m²", "350 m²"],
+            correta: 3,
+            dica: "Área do retângulo = comprimento × largura."
+        },
+        {
+            pergunta: "Em uma pesquisa, 120 pessoas escolheram transporte público entre 300 entrevistados. Qual percentual representa esse grupo?",
+            alternativas: ["20%", "30%", "35%", "40%", "45%"],
+            correta: 3,
+            dica: "Divida 120 por 300 e multiplique por 100."
+        },
+        {
+            pergunta: "Uma corrida de aplicativo custa R$ 6,00 de taxa fixa mais R$ 2,50 por quilômetro. Quanto custa uma viagem de 8 km?",
+            alternativas: ["R$ 20,00", "R$ 24,00", "R$ 26,00", "R$ 28,00", "R$ 30,00"],
             correta: 2,
-            dica: "Utilize o teorema de Pitágoras: a² = b² + c²."
+            dica: "Multiplique 2,50 por 8 e some 6."
         },
         {
-            pergunta: "Um produto custava R$ 80,00 e passou a custar R$ 100,00. Qual foi o aumento percentual no preço?",
-            alternativas: ["10%", "15%", "20%", "25%", "30%"],
-            correta: 3,
-            dica: "Calcule o aumento em reais e compare com o preço inicial."
-        },
-        {
-            pergunta: "Uma corrida de táxi cobra uma taxa fixa de R$ 5,00 mais R$ 2,00 por quilômetro rodado. Qual será o valor de uma corrida de 10 km?",
-            alternativas: ["R$ 15,00", "R$ 20,00", "R$ 25,00", "R$ 30,00", "R$ 35,00"],
+            pergunta: "Uma moeda equilibrada é lançada duas vezes. Qual é a probabilidade de obter duas caras?",
+            alternativas: ["10%", "20%", "25%", "50%", "75%"],
             correta: 2,
-            dica: "Multiplique o valor por quilômetro pela distância e some a taxa fixa."
+            dica: "Considere os quatro resultados possíveis."
         },
         {
-            pergunta: "Uma moeda é lançada uma vez. Qual é a probabilidade de sair cara?",
-            alternativas: ["10%", "20%", "25%", "50%", "100%"],
+            pergunta: "Uma população de bactérias dobra a cada hora. Se inicialmente existem 500 bactérias, quantas existirão após 4 horas?",
+            alternativas: ["2.000", "4.000", "6.000", "8.000", "10.000"],
             correta: 3,
-            dica: "Considere os dois resultados possíveis e igualmente prováveis."
+            dica: "Multiplique a quantidade por 2 a cada hora."
+        }
+    ],
+
+    fisica: [
+        {
+            pergunta: "Um automóvel percorre 150 km em 2 horas e 30 minutos. Qual é sua velocidade média?",
+            alternativas: ["40 km/h", "50 km/h", "60 km/h", "70 km/h", "80 km/h"],
+            correta: 2,
+            dica: "Converta o tempo para horas e divida a distância pelo tempo."
         },
         {
-            pergunta: "Um terreno retangular possui 12 metros de comprimento e 8 metros de largura. Qual é a área desse terreno?",
-            alternativas: ["20 m²", "40 m²", "80 m²", "96 m²", "100 m²"],
+            pergunta: "Um aparelho elétrico possui potência de 1.000 W e permanece ligado durante 2 horas. Qual energia consome?",
+            alternativas: ["0,5 kWh", "1 kWh", "2 kWh", "3 kWh", "4 kWh"],
+            correta: 2,
+            dica: "Multiplique a potência em kW pelo tempo em horas."
+        },
+        {
+            pergunta: "A utilização do cinto de segurança está relacionada à primeira lei de Newton, também chamada de:",
+            alternativas: ["Lei da gravitação", "Lei da inércia", "Lei da ação e reação", "Lei da conservação da energia", "Lei de Coulomb"],
+            correta: 1,
+            dica: "Um corpo tende a manter seu estado de movimento."
+        },
+        {
+            pergunta: "Uma lâmpada de 100 W fica ligada durante 5 horas. Qual energia ela consome?",
+            alternativas: ["0,1 kWh", "0,2 kWh", "0,5 kWh", "1 kWh", "5 kWh"],
+            correta: 2,
+            dica: "Converta 100 W para 0,1 kW e multiplique por 5."
+        },
+        {
+            pergunta: "A transferência de calor que ocorre por meio de ondas eletromagnéticas é chamada de:",
+            alternativas: ["Condução", "Convecção", "Radiação", "Solidificação", "Evaporação"],
+            correta: 2,
+            dica: "É o processo pelo qual recebemos energia térmica do Sol."
+        },
+        {
+            pergunta: "Quando um ônibus freia bruscamente, os passageiros tendem a se deslocar para frente devido à:",
+            alternativas: ["Gravitação", "Inércia", "Pressão", "Refração", "Convecção"],
+            correta: 1,
+            dica: "Os corpos tendem a manter seu estado de movimento."
+        },
+        {
+            pergunta: "Uma força de 20 N atua sobre um corpo de massa 5 kg. Qual é a aceleração produzida?",
+            alternativas: ["2 m/s²", "3 m/s²", "4 m/s²", "5 m/s²", "10 m/s²"],
+            correta: 2,
+            dica: "Utilize a segunda lei de Newton: F = m × a."
+        },
+        {
+            pergunta: "O som não se propaga no vácuo porque:",
+            alternativas: ["É uma onda eletromagnética", "Necessita de um meio material para se propagar", "Não possui frequência", "Não possui energia", "É sempre refletido"],
+            correta: 1,
+            dica: "O som é uma onda mecânica."
+        },
+        {
+            pergunta: "Uma resistência elétrica de 10 Ω é percorrida por uma corrente de 2 A. Qual é a tensão aplicada?",
+            alternativas: ["5 V", "10 V", "15 V", "20 V", "25 V"],
             correta: 3,
-            dica: "A área do retângulo é calculada multiplicando comprimento pela largura."
+            dica: "Utilize a lei de Ohm: U = R × i."
+        },
+        {
+            pergunta: "A energia potencial gravitacional de um objeto aumenta quando:",
+            alternativas: ["Sua altura em relação ao referencial aumenta", "Sua massa diminui", "A gravidade deixa de existir", "Sua velocidade diminui", "Sua temperatura diminui"],
+            correta: 0,
+            dica: "Considere a expressão Ep = m × g × h."
+        }
+    ],
+
+    portugues: [
+        {
+            pergunta: "Uma campanha apresenta a frase: 'Cada gota economizada representa um futuro preservado'. A principal intenção comunicativa é:",
+            alternativas: ["Narrar um acontecimento histórico", "Convencer a população a economizar água", "Apresentar uma definição científica", "Criticar a literatura brasileira", "Descrever uma paisagem"],
+            correta: 1,
+            dica: "Observe a finalidade persuasiva da mensagem."
+        },
+        {
+            pergunta: "Em uma notícia, o uso de dados estatísticos tem como principal função:",
+            alternativas: ["Criar personagens", "Substituir o título", "Dar sustentação às informações apresentadas", "Produzir humor", "Eliminar a opinião do leitor"],
+            correta: 2,
+            dica: "Os números ajudam a fundamentar a informação."
+        },
+        {
+            pergunta: "A linguagem informal é mais adequada em qual situação?",
+            alternativas: ["Artigo científico", "Contrato jurídico", "Conversa entre amigos", "Relatório técnico", "Documento oficial"],
+            correta: 2,
+            dica: "Considere o contexto e os interlocutores."
+        },
+        {
+            pergunta: "Uma propaganda apresenta a frase: 'Não deixe o planeta pedir socorro'. O recurso expressivo utilizado é:",
+            alternativas: ["Metáfora", "Ironia", "Eufemismo", "Pleonasmo", "Antítese"],
+            correta: 0,
+            dica: "O planeta é apresentado como se fosse capaz de pedir ajuda."
+        },
+        {
+            pergunta: "A variação linguística regional demonstra que:",
+            alternativas: ["Existe apenas uma forma correta de falar", "Todas as regiões utilizam as mesmas expressões", "A língua apresenta diferentes formas conforme a região e o contexto", "A linguagem popular não possui regras", "A língua não sofre mudanças"],
+            correta: 2,
+            dica: "A língua acompanha a diversidade cultural e social."
+        },
+        {
+            pergunta: "Em um texto argumentativo, a tese corresponde:",
+            alternativas: ["Ao título", "À opinião central defendida pelo autor", "À conclusão de outro texto", "À descrição de personagens", "À referência bibliográfica"],
+            correta: 1,
+            dica: "É a ideia principal que o autor procura defender."
+        },
+        {
+            pergunta: "Uma charge utiliza humor para abordar problemas sociais. Sua principal característica é:",
+            alternativas: ["Apresentar somente dados numéricos", "Combinar elementos visuais e crítica social", "Narrar fatos fictícios sem intenção crítica", "Utilizar exclusivamente linguagem científica", "Eliminar opiniões"],
+            correta: 1,
+            dica: "Observe a relação entre imagem, humor e crítica."
+        },
+        {
+            pergunta: "A função poética da linguagem valoriza principalmente:",
+            alternativas: ["A estética e a organização da mensagem", "A transmissão de ordens", "A explicação de conceitos científicos", "A comunicação exclusivamente técnica", "A apresentação de notícias"],
+            correta: 0,
+            dica: "É comum em poemas e textos literários."
+        },
+        {
+            pergunta: "Em uma campanha de vacinação, a expressão 'Proteja quem você ama' apresenta principalmente a função:",
+            alternativas: ["Emotiva", "Referencial", "Conativa", "Metalinguística", "Fática"],
+            correta: 2,
+            dica: "A mensagem procura influenciar o comportamento do leitor."
+        },
+        {
+            pergunta: "A intertextualidade ocorre quando:",
+            alternativas: ["Um texto dialoga com outro texto", "Um texto não apresenta sentido", "Uma palavra é repetida", "Um autor utiliza apenas números", "Uma frase não possui verbo"],
+            correta: 0,
+            dica: "Observe referências, citações e releituras de outras obras."
+        }
+    ],
+
+    ingles: [
+        {
+            pergunta: "Em uma campanha ambiental, aparece a frase: 'Save water today, secure tomorrow'. Qual é a mensagem principal?",
+            alternativas: ["A água deve ser desperdiçada", "Economizar água hoje ajuda a proteger o futuro", "A água não é importante", "O futuro não depende do meio ambiente", "A água deve ser utilizada sem limites"],
+            correta: 1,
+            dica: "Save significa economizar ou salvar; tomorrow significa amanhã."
+        },
+        {
+            pergunta: "A expressão 'Climate change' significa:",
+            alternativas: ["Mudança climática", "Poluição sonora", "Aquecimento doméstico", "Energia elétrica", "Desmatamento urbano"],
+            correta: 0,
+            dica: "Climate significa clima e change significa mudança."
+        },
+        {
+            pergunta: "Na frase 'She has been studying for three hours', a ação indica:",
+            alternativas: ["Uma ação que nunca aconteceu", "Uma atividade iniciada no passado e que continua ou tem relação com o presente", "Uma ordem", "Uma ação futura exclusivamente", "Uma hipótese impossível"],
+            correta: 1,
+            dica: "Observe o tempo verbal Present Perfect Continuous."
+        },
+        {
+            pergunta: "A palavra 'environment' pode ser traduzida como:",
+            alternativas: ["Educação", "Ambiente", "Economia", "Tecnologia", "Sociedade"],
+            correta: 1,
+            dica: "É um termo frequente em textos sobre sustentabilidade."
+        },
+        {
+            pergunta: "Em um texto, a expressão 'However' indica:",
+            alternativas: ["Adição", "Contraste", "Conclusão", "Causa", "Exemplo"],
+            correta: 1,
+            dica: "Pode ser traduzida como 'no entanto'."
+        },
+        {
+            pergunta: "A frase 'People should recycle more' expressa:",
+            alternativas: ["Uma obrigação ou recomendação", "Uma ação no passado", "Uma proibição absoluta", "Uma pergunta", "Uma condição impossível"],
+            correta: 0,
+            dica: "Should é utilizado para dar conselhos ou recomendações."
+        },
+        {
+            pergunta: "Qual é a tradução de 'The future depends on our actions'?",
+            alternativas: ["O passado determina nossas escolhas", "O futuro depende de nossas ações", "As ações não mudam o futuro", "O presente não importa", "O futuro está perdido"],
+            correta: 1,
+            dica: "Observe o significado de future, depends e actions."
+        },
+        {
+            pergunta: "Em inglês, a palavra 'although' expressa uma ideia de:",
+            alternativas: ["Finalidade", "Concessão", "Tempo", "Lugar", "Quantidade"],
+            correta: 1,
+            dica: "Pode ser traduzida como 'embora'."
+        },
+        {
+            pergunta: "A expressão 'renewable energy' significa:",
+            alternativas: ["Energia nuclear", "Energia renovável", "Energia desperdiçada", "Energia poluente", "Energia artificial"],
+            correta: 1,
+            dica: "Renewable está relacionada à possibilidade de renovação."
+        },
+        {
+            pergunta: "Ao interpretar um texto em inglês, identificar palavras semelhantes ao português pode ajudar porque:",
+            alternativas: ["Todas as palavras possuem o mesmo significado", "Os cognatos podem facilitar a compreensão do texto", "A gramática deixa de existir", "A tradução literal sempre funciona", "Não é necessário compreender o contexto"],
+            correta: 1,
+            dica: "Cognatos são palavras parecidas em duas línguas e com significado semelhante."
         }
     ]
 
 };
+
 
 const materia = "{{ materia }}";
 const questoes = bancoQuestoes[materia] || bancoQuestoes.matematica;

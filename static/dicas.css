@@ -7,8 +7,8 @@
 }
 
 body {
-    background: #f4f0eb;
-    color: #222;
+    background: #f4f0e9;
+    color: #29231f;
 }
 
 .container {
@@ -21,8 +21,8 @@ body {
 .sidebar {
     width: 230px;
     min-width: 230px;
-    background: #fbf1e5;
-    border-right: 1px solid #d8c9b8;
+    background: #f8f0e5;
+    border-right: 2px solid #dfd0bd;
     padding: 15px;
 }
 
@@ -54,6 +54,11 @@ body {
     border-radius: 5px;
 }
 
+.menu a i {
+    width: 18px;
+    text-align: center;
+}
+
 .menu a:hover {
     background: #f2dfc9;
 }
@@ -75,16 +80,22 @@ body {
 .conteudo {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fffdfb;
 }
 
+/* CABEÇALHO */
+
 .topo {
-    height: 65px;
-    background: #fbf1e5;
-    border-bottom: 1px solid #d8c9b8;
+    height: 80px;
+    min-height: 80px;
+    background: #f9f2e8;
+    border-bottom: 2px solid #e5d9ca;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 30px;
+    padding: 0 35px;
 }
 
 .titulo-topo {
@@ -94,28 +105,34 @@ body {
 }
 
 .voltar {
-    color: #222;
+    color: #29231f;
     font-size: 18px;
     text-decoration: none;
 }
 
 .titulo-topo h2 {
-    font-size: 17px;
+    font-size: 22px;
+    font-weight: normal;
 }
 
 .icones-topo {
     display: flex;
     align-items: center;
     gap: 15px;
-    font-size: 17px;
+    font-size: 20px;
+}
+
+.icones-topo i {
+    cursor: pointer;
 }
 
 /* ÁREA DAS DICAS */
 
 .area-dicas {
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 0 25px;
+    width: 100%;
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 35px;
 }
 
 .titulo-pagina {
@@ -144,24 +161,24 @@ body {
 .card-dica {
     display: flex;
     align-items: center;
-    background: #fff;
+    background: #fffdfb;
     border: 1px solid #d0c9c2;
     min-height: 105px;
     padding: 15px 20px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .icone-dica {
     width: 65px;
     min-width: 65px;
     text-align: center;
-    font-size: 48px;
+    font-size: 42px;
     color: #30343a;
 }
 
 .texto-dica {
     flex: 1;
-    padding-left: 5px;
+    padding-left: 10px;
 }
 
 .texto-dica h2 {
@@ -174,10 +191,17 @@ body {
     line-height: 1.5;
 }
 
-.seta {
-    font-size: 25px;
-    color: #30343a;
-    margin-left: 15px;
+/* RODAPÉ */
+
+footer {
+    background: #faf1e6;
+    display: flex;
+    justify-content: flex-end;
+    gap: 45px;
+    padding: 14px 35px;
+    margin-top: auto;
+    color: #ae8965;
+    font-size: 9px;
 }
 
 /* RESPONSIVIDADE */
@@ -231,5 +255,11 @@ body {
 
     .texto-dica p {
         font-size: 12px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
     }
 }

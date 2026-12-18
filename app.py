@@ -215,11 +215,22 @@ def desempenho():
 def configuracoes():
     return render_template("configuracoes.html")
 
+# Página de perfil
+@app.route('/perfil')
+@login_required
+def perfil():
+    return render_template('perfil.html', usuario=current_user)
+
 # Página de dicas de estudos
 @app.route("/dicas")
 @login_required
 def dicas():
     return render_template("dicas.html")
+
+@app.route('/ajuda')
+@login_required
+def ajuda():
+    return render_template('ajuda.html')
 
 # Página das metas
 @app.route("/metas")

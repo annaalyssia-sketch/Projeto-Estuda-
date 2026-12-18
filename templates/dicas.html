@@ -15,7 +15,6 @@
 
 <div class="container">
 
-    <!-- MENU LATERAL -->
     <aside class="sidebar">
 
         <div class="logo">
@@ -63,7 +62,7 @@
 
             <p class="categoria">CONTA</p>
 
-            <a href="#">
+            <a href="{{ url_for('perfil') }}">
                 <i class="fa-regular fa-user"></i>
                 <span>Perfil</span>
             </a>
@@ -82,10 +81,8 @@
 
     </aside>
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <main class="conteudo">
 
-        <!-- CABEÇALHO -->
         <header class="topo">
 
             <div class="titulo-topo">
@@ -104,7 +101,6 @@
 
         </header>
 
-        <!-- ÁREA DAS DICAS -->
         <section class="area-dicas">
 
             <div class="titulo-pagina">
@@ -120,7 +116,6 @@
                 </div>
             </div>
 
-            <!-- TÉCNICA POMODORO -->
             <div class="card-dica">
 
                 <div class="icone-dica">
@@ -137,11 +132,8 @@
                     </p>
                 </div>
 
-                <i class="fa-solid fa-chevron-right seta"></i>
-
             </div>
 
-            <!-- CUIDE DE VOCÊ -->
             <div class="card-dica">
 
                 <div class="icone-dica">
@@ -158,11 +150,15 @@
                     </p>
                 </div>
 
-                <i class="fa-solid fa-chevron-right seta"></i>
-
             </div>
 
         </section>
+
+        <footer>
+            <span>♙ Feito para estudantes</span>
+            <span>♧ Seus dados seguros</span>
+            <span>♡ 100% gratuito</span>
+        </footer>
 
     </main>
 

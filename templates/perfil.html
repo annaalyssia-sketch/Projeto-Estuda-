@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil | Estuda+</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='perfil.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL IGUAL À TELA PRINCIPAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}"
+                 alt="Estuda+">
+        </div>
+
+        <nav>
+            <a href="#">
+                <i class="fa-solid fa-house"></i> Início
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-solid fa-calendar-days"></i> Cronograma
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-calendar-days"></i> Materias
+            </a>
+
+            <a href="{{ url_for('simulados') }}">
+                <i class="fa-solid fa-calendar-days"></i> Simulados
+            </a>
+
+            <a href="{{ url_for('desempenho') }}">
+                <i class="fa-solid fa-calendar-days"></i> Desempenho
+            </a>
+
+            <a href="{{ url_for('metas') }}">
+                <i class="fa-solid fa-crosshairs"></i> Metas
+            </a>
+
+            <a href="{{ url_for('dicas') }}">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Dicas de estudo</span>
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="{{ url_for('perfil') }}" class="ativo">
+                <i class="fa-regular fa-user"></i> Perfil
+            </a>
+
+            <a href="{{ url_for('configuracoes') }}">
+                <i class="fa-solid fa-gear"></i> Configurações
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-circle-question"></i> Ajuda
+            </a>
+        </nav>
+
+        <a href="{{ url_for('auth.logout') }}" class="sair">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </a>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main">
+
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+
+            <div class="titulo-perfil">
+                <a href="#" class="voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h2>Perfil</h2>
+            </div>
+
+            <div class="top-actions">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+            </div>
+
+        </header>
+
+        <!-- INFORMAÇÕES DO PERFIL -->
+        <section class="perfil-conteudo">
+
+            <div class="usuario">
+
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="dados-usuario">
+
+                    <h1>{{ current_user.nome }}</h1>
+
+                    <p>{{ current_user.email }}</p>
+
+                    <button type="button" class="editar-foto">
+                        Editar foto
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- INFORMAÇÕES PESSOAIS -->
+            <section class="informacoes">
+
+                <h2>Informações Pessoais</h2>
+
+                <div class="info-card">
+
+                    <i class="fa-regular fa-user icone-info"></i>
+
+                    <div class="info-texto">
+                        <h3>Nome</h3>
+                        <p>{{ current_user.nome }}</p>
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <i class="fa-regular fa-clipboard icone-info"></i>
+
+                    <div class="info-texto">
+                        <h3>E-mail</h3>
+                        <p>{{ current_user.email }}</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- RODAPÉ IGUAL À TELA PRINCIPAL -->
+        <footer>
+
+            <span>♙ Feito para estudantes</span>
+            <span>♧ Seus dados seguros</span>
+            <span>♡ 100% gratuito</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
