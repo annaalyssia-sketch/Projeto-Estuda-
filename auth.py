@@ -4,15 +4,15 @@ from flask_login import login_user, logout_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
-def criar_blueprint_auth(Usuario):
+def criar_blueprint_auth(Usuario, db):
     auth = Blueprint("auth", __name__)
 
     # Página de login
     @auth.route("/login", methods=["GET", "POST"])
     def login():
         if request.method == "POST":
-            email = request.form["email"]
-            senha = request.form["senha"]
+            email = request.form.get("email")
+            senha = request.form.get("senha")
 
             usuario = Usuario.query.filter_by(email=email).first()
 
@@ -58,25 +58,30 @@ def criar_blueprint_auth(Usuario):
                 senha=generate_password_hash(senha)
             )
 
-            Usuario.query.session.add(novo_usuario)
-            Usuario.query.session.commit()
+            db.session.add(novo_usuario)
+            db.session.commit()
 
-            login_user(novo_usuario)
-
-            flash("Cadastro realizado com sucesso!")
-            return redirect(url_for("tela_principal"))
+            return redirect(url_for("auth.cadastro_sucesso"))
 
         return render_template("cadastro.html")
 
+    # Cadastro realizado com sucesso
+    @auth.route("/cadastro-sucesso")
+    def cadastro_sucesso():
+        return render_template("cadastro_sucesso.html")
+
     # Página de esqueci a senha
-    @auth.route("/esqueceu-senha")
+    @auth.route("/esqueceu-senha", methods=["GET", "POST"])
     def esqueceu_senha():
         return render_template("esqueceu_senha.html")
 
     # Página de logout
-    @auth.route("/logout")
+    @auth.route("/logout", methods=["GET", "POST"])
     def logout():
-        logout_user()
+        if request.method == "POST":
+            logout_user()
+            return redirect(url_for("inicio"))
+
         return render_template("logout.html")
 
     # Página de senha alterada

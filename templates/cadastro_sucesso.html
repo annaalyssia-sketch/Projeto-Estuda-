@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro realizado - Estuda+</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cadastro_sucesso.css') }}">
+</head>
+
+<body>
+
+    <div class="pagina">
+
+        <header>
+            <div class="marca">
+                <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
+                <h2>estuda<span>+</span></h2>
+            </div>
+
+            <nav>
+                <a href="/">Início</a>
+                <a href="#">Cronograma</a>
+                <a href="#">Materiais</a>
+                <a href="#">Dicas</a>
+                <a href="#">Sobre</a>
+            </nav>
+        </header>
+
+        <main>
+
+            <div class="ilustracao">
+                <img src="{{ url_for('static', filename='icone_sucesso.png') }}" alt="Mascote Estuda+">
+            </div>
+
+            <h1>Cadastro realizado com sucesso!</h1>
+
+            <p>
+                Sua conta foi criada com sucesso.<br>
+                Agora você já pode fazer login e começar a usar o Estuda+
+            </p>
+
+            <a href="{{ url_for('auth.login') }}" class="botao">
+                Fazer login
+            </a>
+            
+        </main>
+
+        <footer>
+            <span>♧ Feito para estudantes</span>
+            <span>♧ Seus dados seguros</span>
+            <span>♡ 100% gratuito</span>
+            <span class="nome-footer">Estuda +</span>
+        </footer>
+
+    </div>
+
+</body>
+</html>

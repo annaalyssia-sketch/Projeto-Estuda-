@@ -42,11 +42,10 @@
                     você redefinir sua senha.
                 </p>
 
-                <form method="POST" >
+                <form action="{{ url_for('auth.redefinir_senha') }}" method="GET">
 
                     <div class="campo">
                         <span>✉</span>
-
                         <input
                             type="email"
                             name="email"

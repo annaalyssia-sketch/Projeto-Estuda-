@@ -17,14 +17,12 @@
     <!-- MENU LATERAL -->
     <aside class="sidebar">
 
-        <div class="logo">
-            <img src="{{ url_for('static', filename='mascote.png') }}" alt="Estuda+">
-            <h2>estuda<span>+</span></h2>
-            <p>APRENDA • EVOLUA • CONQUISTE</p>
+         <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
         </div>
 
         <nav>
-            <a href="/">⌂ Início</a>
+            <a href="{{ url_for('tela_principal') }}">⌂ &nbsp; Início</a>
 
             <p>ESTUDOS</p>
             <a href="/cronograma">▣ Cronograma</a>
