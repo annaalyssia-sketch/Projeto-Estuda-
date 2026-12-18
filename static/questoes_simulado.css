@@ -1,0 +1,38 @@
+
+/* Alternativa selecionada */
+.alternativa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #e5e5e5;
+    border-radius: 7px;
+    padding: 10px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.alternativa:has(input:checked) {
+    background: #fff0df;
+    border-color: #cf8048;
+}
+
+.alternativa input {
+    accent-color: #c47c45;
+    width: 17px;
+    height: 17px;
+}
+
+/* Questões respondidas no painel */
+#numeros button.respondida {
+    background: #f5dfca;
+    border-color: #c47c45;
+    color: #8d4f26;
+    font-weight: bold;
+}
+
+#numeros button.selecionada {
+    background: #c47c45;
+    color: white;
+    border-color: #c47c45;
+}

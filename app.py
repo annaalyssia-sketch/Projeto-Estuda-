@@ -2,6 +2,7 @@
 from flask import Flask, redirect, url_for, render_template, request, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, current_user
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -49,6 +50,21 @@ class Atividade(db.Model):
     horario_fim = db.Column(db.String(10))
 
 
+# Modelo das metas
+class Meta(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    titulo = db.Column(db.String(100), nullable=False)
+    descricao = db.Column(db.Text)
+    data_conclusao = db.Column(db.Date, nullable=False)
+    progresso = db.Column(db.Integer, default=0)
+
+    usuario_id = db.Column(
+        db.Integer,
+        db.ForeignKey("usuario.id"),
+        nullable=False
+    )
+
+
 # Buscar usuário pelo ID
 @login_manager.user_loader
 def carregar_usuario(usuario_id):
@@ -62,13 +78,13 @@ auth = criar_blueprint_auth(Usuario)
 app.register_blueprint(auth)
 
 
-# Página inicial - primeiro acesso ao Estuda+
+# Página inicial
 @app.route("/")
 def inicio():
     return render_template("inicial.html")
 
 
-# Tela principal 
+# Tela principal
 @app.route("/tela_principal")
 @login_required
 def tela_principal():
@@ -157,20 +173,139 @@ def excluir_cronograma(id):
     flash("Cronograma excluído com sucesso!")
     return redirect(url_for("cronograma"))
 
+
+# Matérias
 @app.route("/materias")
 @login_required
 def materias():
     return render_template("materias.html")
 
+
+# Simulados
 @app.route("/simulados")
 @login_required
 def simulados():
     return render_template("simulados.html")
 
+
+# Realizar simulado
+@app.route("/simulados/<materia>")
+@login_required
+def realizar_simulado(materia):
+
+    if materia not in ["matematica", "fisica", "portugues", "ingles"]:
+        return redirect(url_for("simulados"))
+
+    return render_template(
+        "realizar_simulado.html",
+        materia=materia
+    )
+
+
+# Desempenho
 @app.route("/desempenho")
 @login_required
 def desempenho():
     return render_template("desempenho.html")
+
+
+# Página de configurações
+@app.route("/configuracoes")
+@login_required
+def configuracoes():
+    return render_template("configuracoes.html")
+
+# Página de dicas de estudos
+@app.route("/dicas")
+@login_required
+def dicas():
+    return render_template("dicas.html")
+
+# Página das metas
+@app.route("/metas")
+@login_required
+def metas():
+
+    filtro = request.args.get("filtro", "andamento")
+
+    consulta = Meta.query.filter_by(
+        usuario_id=current_user.id
+    )
+
+    if filtro == "andamento":
+        lista_metas = consulta.filter(
+            Meta.progresso < 100
+        ).all()
+
+    elif filtro == "concluidas":
+        lista_metas = consulta.filter(
+            Meta.progresso == 100
+        ).all()
+
+    else:
+        lista_metas = consulta.all()
+
+    return render_template(
+        "metas.html",
+        metas=lista_metas,
+        filtro=filtro
+    )
+
+
+@app.route("/metas/concluir/<int:id>", methods=["POST"])
+@login_required
+def concluir_meta(id):
+
+    meta = Meta.query.filter_by(
+        id=id,
+        usuario_id=current_user.id
+    ).first_or_404()
+
+    if meta.progresso == 100:
+        meta.progresso = 0
+    else:
+        meta.progresso = 100
+
+    db.session.commit()
+
+    return redirect(url_for(
+        "metas",
+        filtro=request.form.get("filtro", "andamento")
+    ))
+
+
+# Página para criar uma nova meta
+@app.route("/metas/nova", methods=["GET", "POST"])
+@login_required
+def nova_meta():
+
+    if request.method == "POST":
+
+        titulo = request.form.get("titulo")
+        descricao = request.form.get("descricao")
+        data_conclusao = request.form.get("data_conclusao")
+
+        if not titulo or not data_conclusao:
+            flash("Preencha o título e a data da meta.")
+            return redirect(url_for("nova_meta"))
+
+        nova = Meta(
+            titulo=titulo,
+            descricao=descricao,
+            data_conclusao=datetime.strptime(
+                data_conclusao, "%Y-%m-%d"
+            ).date(),
+            progresso=0,
+            usuario_id=current_user.id
+        )
+
+        db.session.add(nova)
+        db.session.commit()
+
+        return redirect(url_for("metas"))
+
+    return render_template("nova_meta.html")
+
 
 # Criar tabelas
 with app.app_context():

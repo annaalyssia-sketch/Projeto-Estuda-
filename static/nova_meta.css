@@ -1,0 +1,286 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f0eb;
+    color: #171717;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    background: #fbf1e5;
+    border-right: 1px solid #d8c9b8;
+    padding: 20px 15px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo img {
+    width: 125px;
+    height: auto;
+    object-fit: contain;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    text-decoration: none;
+    color: #292929;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.sidebar nav a:hover {
+    background: #f2dfc9;
+}
+
+.sidebar nav a.ativo {
+    background: #f3d9bd;
+    color: #a65f34;
+    border: 1px solid #d49a6b;
+}
+
+.categoria {
+    font-size: 11px;
+    color: #999;
+    margin: 12px 5px 4px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.topo {
+    height: 65px;
+    background: #fbf1e5;
+    border-bottom: 1px solid #d8c9b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.voltar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #171717;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.icones {
+    display: flex;
+    gap: 22px;
+    font-size: 19px;
+}
+
+/* FORMULÁRIO */
+
+.area-formulario {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 30px;
+}
+
+.titulo-pagina {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.titulo-pagina i {
+    font-size: 48px;
+    color: #222;
+}
+
+.titulo-pagina h1 {
+    font-size: 32px;
+}
+
+.subtitulo {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* CAIXA DO FORMULÁRIO */
+
+.form-meta {
+    border: 1px solid #c9c4bf;
+    border-radius: 10px;
+    padding: 20px 15px;
+    min-height: 295px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 12px;
+}
+
+.campo label {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+    width: 100%;
+    border: 1px solid #c9c4bf;
+    border-radius: 10px;
+    padding: 10px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+    border-color: #c77c45;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #aaa;
+}
+
+.campo textarea {
+    height: 75px;
+    resize: vertical;
+}
+
+.campos-linha {
+    display: flex;
+    gap: 45px;
+}
+
+.campos-linha .campo {
+    max-width: 50%;
+}
+
+.campos-linha input,
+.campos-linha select {
+    max-width: 100%;
+}
+
+/* BOTÕES */
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 50px;
+}
+
+.btn-cancelar,
+.btn-salvar {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-cancelar {
+    background: white;
+    border: 1px solid #bd7847;
+    color: #bd7847;
+}
+
+.btn-salvar {
+    background: #bd7847;
+    border: 1px solid #bd7847;
+    color: white;
+}
+
+.btn-cancelar:hover {
+    background: #f8eee5;
+}
+
+.btn-salvar:hover {
+    background: #a96336;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 160px;
+        min-width: 160px;
+        padding: 12px 8px;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 8px 5px;
+    }
+
+    .topo {
+        padding: 0 15px;
+    }
+
+    .area-formulario {
+        padding: 0 15px;
+    }
+
+    .titulo-pagina h1 {
+        font-size: 25px;
+    }
+
+    .titulo-pagina i {
+        font-size: 38px;
+    }
+
+    .campos-linha {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .campos-linha .campo {
+        max-width: 100%;
+    }
+
+    .botoes {
+        margin-top: 25px;
+    }
+}

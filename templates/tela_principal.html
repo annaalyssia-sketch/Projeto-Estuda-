@@ -33,13 +33,13 @@
             <a href="{{ url_for('materias') }}"> <i class="fa-solid fa-calendar-days"></i> Materias</a>
             <a href="{{ url_for('simulados') }}"> <i class="fa-solid fa-calendar-days"></i> Simulados</a>
             <a href="{{ url_for('desempenho') }}"> <i class="fa-solid fa-calendar-days"></i> Desempenho</a>
-            <a href="#"><i class="fa-solid fa-crosshairs"></i> Metas</a>
-            <a href="#"><i class="fa-regular fa-lightbulb"></i> Dicas de estudo</a>
+            <a href="{{ url_for('metas') }}"> <i class="fa-solid fa-crosshairs"></i> Metas </a>
 
+            <a href="{{ url_for('dicas') }}"> <i class="fa-regular fa-lightbulb"></i> <span>Dicas de estudo</span> </a>
             <p class="categoria">CONTA</p>
 
             <a href="#"><i class="fa-regular fa-user"></i> Perfil</a>
-            <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+            <a href="{{ url_for('configuracoes') }}"> <i class="fa-solid fa-gear"></i> <span>Configurações</span> </a>
             <a href="#"><i class="fa-regular fa-circle-question"></i> Ajuda</a>
         </nav>
 

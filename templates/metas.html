@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas | Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='metas.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='mascote.png') }}" alt="Estuda+">
+            <h2>estuda<span>+</span></h2>
+            <p>APRENDA • EVOLUA • CONQUISTE</p>
+        </div>
+
+        <nav>
+            <a href="/">⌂ Início</a>
+
+            <p>ESTUDOS</p>
+            <a href="/cronograma">▣ Cronograma</a>
+            <a href="/materias">▤ Matérias</a>
+            <a href="/simulados">◎ Simulados</a>
+            <a href="/desempenho">▣ Desempenho</a>
+            <a href="/metas" class="ativo">◎ Metas</a>
+            <a href="/dicas">♧ Dicas de estudo</a>
+
+            <p>CONTA</p>
+            <a href="/perfil">♙ Perfil</a>
+            <a href="{{ url_for('configuracoes') }}"> <i class="fa-solid fa-gear"></i><span>Configurações</span> </a>
+            <a href="/ajuda">ⓘ Ajuda</a>
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        <header class="topo">
+            <a href="/">←</a>
+            <h2>Metas</h2>
+
+            <div class="icones">
+                <span>♧</span>
+                <span>☻</span>
+            </div>
+        </header>
+
+        <section class="pagina">
+
+            <div class="cabecalho-metas">
+
+                <div>
+                    <h1>🎯 Metas</h1>
+
+                    <p>
+                        Aqui você acompanha e organiza
+                        <br>
+                        seus objetivos de estudos.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('nova_meta') }}" class="btn-nova">
+                    + Nova meta
+                </a>
+
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filtros">
+
+                <a href="{{ url_for('metas', filtro='andamento') }}"
+                   class="{{ 'selecionado' if filtro == 'andamento' else '' }}">
+                    Em andamento
+                </a>
+
+                <a href="{{ url_for('metas', filtro='concluidas') }}"
+                   class="{{ 'selecionado' if filtro == 'concluidas' else '' }}">
+                    Concluídas
+                </a>
+
+                <a href="{{ url_for('metas', filtro='todas') }}"
+                   class="{{ 'selecionado' if filtro == 'todas' else '' }}">
+                    Todas
+                </a>
+
+            </div>
+
+            <!-- LISTA DE METAS -->
+            <div class="lista-metas">
+
+                {% if metas %}
+
+                    {% for meta in metas %}
+
+                        <div class="meta-card">
+
+                            <div class="icone-livro">📖</div>
+
+                            <div class="informacoes-meta">
+
+                                <h2>{{ meta.titulo }}</h2>
+
+                                <p>
+                                    Meta: {{ meta.descricao or 'Sem descrição.' }}
+                                </p>
+
+                                <div class="prazo">
+                                    ▦ Prazo:
+                                    {{ meta.data_conclusao.strftime('%d/%m/%Y') }}
+                                </div>
+
+                                <!-- STATUS DA META -->
+                                {% if meta.progresso == 100 %}
+
+                                    <span class="status-meta concluida">
+                                        ✓ Concluída
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status-meta pendente">
+                                        ◷ Pendente
+                                    </span>
+
+                                {% endif %}
+
+                                <!-- BOTÃO PARA ALTERAR STATUS -->
+                                <form method="POST"
+                                      action="{{ url_for('concluir_meta', id=meta.id) }}">
+
+                                    <input type="hidden"
+                                           name="filtro"
+                                           value="{{ filtro }}">
+
+                                    {% if meta.progresso == 100 %}
+
+                                        <button type="submit" class="btn-status reabrir">
+                                            Marcar como pendente
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit" class="btn-status concluir">
+                                            Marcar como concluída
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                            </div>
+
+                            <div class="seta">›</div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="sem-metas">
+                        <h3>Nenhuma meta encontrada.</h3>
+                        <p>Cadastre uma nova meta para começar!</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

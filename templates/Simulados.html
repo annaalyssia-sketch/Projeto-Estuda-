@@ -45,17 +45,17 @@
                 <span>Simulados</span>
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('desempenho') }}">
                 <i class="fa-solid fa-square-poll-vertical"></i>
                 <span>Desempenho</span>
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('metas') }}">
                 <i class="fa-solid fa-bullseye"></i>
                 <span>Metas</span>
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('dicas') }}">
                 <i class="fa-regular fa-lightbulb"></i>
                 <span>Dicas de estudo</span>
             </a>
@@ -67,7 +67,7 @@
                 <span>Perfil</span>
             </a>
 
-            <a href="#">
+            <a href="{{ url_for('configuracoes') }}">
                 <i class="fa-solid fa-gear"></i>
                 <span>Configurações</span>
             </a>
@@ -113,7 +113,7 @@
             <div class="lista-simulados">
 
                 <!-- MATEMÁTICA -->
-                <a href="#" class="simulado">
+                <a href="{{ url_for('realizar_simulado', materia='matematica') }}" class="simulado">
 
                     <i class="fa-regular fa-clipboard icone-prova"></i>
 
@@ -127,7 +127,7 @@
                 </a>
 
                 <!-- FÍSICA -->
-                <a href="#" class="simulado">
+                <a href="{{ url_for('realizar_simulado', materia='fisica') }}" class="simulado">
 
                     <i class="fa-regular fa-clipboard icone-prova"></i>
 
@@ -141,7 +141,7 @@
                 </a>
 
                 <!-- PORTUGUÊS -->
-                <a href="#" class="simulado">
+                <a href="{{ url_for('realizar_simulado', materia='portugues') }}" class="simulado">
 
                     <i class="fa-regular fa-clipboard icone-prova"></i>
 
@@ -155,7 +155,7 @@
                 </a>
 
                 <!-- INGLÊS -->
-                <a href="#" class="simulado">
+                <a href="{{ url_for('realizar_simulado', materia='ingles') }}" class="simulado">
 
                     <i class="fa-regular fa-clipboard icone-prova"></i>
 

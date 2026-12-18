@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='configuracoes.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Estuda+">
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('tela_principal') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span>Cronograma</span>
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="{{ url_for('simulados') }}">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="{{ url_for('desempenho') }}">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span>Desempenho</span>
+            </a>
+
+            <a href="{{ url_for('metas') }}">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Metas</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Dicas de estudo</span>
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="#">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+
+            <a href="{{ url_for('configuracoes') }}" class="ativo">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>Ajuda</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <!-- CABEÇALHO -->
+        <header class="topo">
+
+            <div class="titulo-topo">
+                <a href="{{ url_for('tela_principal') }}" class="voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <h2>Configurações</h2>
+            </div>
+
+            <div class="icones-topo">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+
+        </header>
+
+        <!-- ÁREA DE CONFIGURAÇÕES -->
+        <section class="area-configuracoes">
+
+            <div class="titulo-pagina">
+                <i class="fa-regular fa-circle"></i>
+                <h1>Configurações</h1>
+            </div>
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="opcao-configuracao">
+
+                <div class="icone-opcao">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+                <div class="texto-opcao">
+                    <h2>Notificações</h2>
+                    <p>Ative ou desative as notificações</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right seta"></i>
+
+            </div>
+
+            <!-- APARÊNCIA -->
+            <div class="opcao-configuracao">
+
+                <div class="icone-opcao">
+                    <i class="fa-regular fa-user"></i>
+                </div>
+
+                <div class="texto-opcao">
+                    <h2>Aparência</h2>
+                    <p>Anna Alyssia</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right seta"></i>
+
+            </div>
+
+            <!-- IDIOMA -->
+            <div class="opcao-configuracao">
+
+                <div class="icone-opcao">
+                    <i class="fa-regular fa-clipboard"></i>
+                </div>
+
+                <div class="texto-opcao">
+                    <h2>Idioma</h2>
+                    <p>Selecione seu idioma</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right seta"></i>
+
+            </div>
+
+            <!-- PRIVACIDADE -->
+            <div class="opcao-configuracao">
+
+                <div class="icone-opcao">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div class="texto-opcao">
+                    <h2>Privacidade</h2>
+                    <p>Gerencie seus dados</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right seta"></i>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

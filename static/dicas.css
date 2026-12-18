@@ -1,0 +1,235 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f0eb;
+    color: #222;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    background: #fbf1e5;
+    border-right: 1px solid #d8c9b8;
+    padding: 15px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo img {
+    width: 125px;
+    height: auto;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    text-decoration: none;
+    color: #292929;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.menu a:hover {
+    background: #f2dfc9;
+}
+
+.menu a.ativo {
+    background: #f3d9bd;
+    color: #a65f34;
+    border: 1px solid #d49a6b;
+}
+
+.categoria {
+    font-size: 11px;
+    color: #999;
+    margin: 12px 5px 4px;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.topo {
+    height: 65px;
+    background: #fbf1e5;
+    border-bottom: 1px solid #d8c9b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.titulo-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.voltar {
+    color: #222;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.titulo-topo h2 {
+    font-size: 17px;
+}
+
+.icones-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 17px;
+}
+
+/* ÁREA DAS DICAS */
+
+.area-dicas {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 25px;
+}
+
+.titulo-pagina {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.titulo-pagina > i {
+    font-size: 38px;
+}
+
+.titulo-pagina h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.titulo-pagina p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* CARTÕES */
+
+.card-dica {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d0c9c2;
+    min-height: 105px;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+}
+
+.icone-dica {
+    width: 65px;
+    min-width: 65px;
+    text-align: center;
+    font-size: 48px;
+    color: #30343a;
+}
+
+.texto-dica {
+    flex: 1;
+    padding-left: 5px;
+}
+
+.texto-dica h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.texto-dica p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.seta {
+    font-size: 25px;
+    color: #30343a;
+    margin-left: 15px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 160px;
+        min-width: 160px;
+        padding: 10px;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .menu a {
+        font-size: 12px;
+        padding: 8px 5px;
+    }
+
+    .topo {
+        padding: 0 15px;
+    }
+
+    .area-dicas {
+        padding: 0 12px;
+    }
+
+    .titulo-pagina h1 {
+        font-size: 21px;
+    }
+
+    .titulo-pagina p {
+        font-size: 13px;
+    }
+
+    .card-dica {
+        padding: 12px 10px;
+    }
+
+    .icone-dica {
+        width: 45px;
+        min-width: 45px;
+        font-size: 35px;
+    }
+
+    .texto-dica h2 {
+        font-size: 18px;
+    }
+
+    .texto-dica p {
+        font-size: 12px;
+    }
+}

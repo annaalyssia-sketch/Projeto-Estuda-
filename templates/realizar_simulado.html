@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realizar Simulado | Estuda+</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='simulados.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="pagina-simulado">
+
+<div class="layout-simulado">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Estuda+">
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('tela_principal') }}">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span>Cronograma</span>
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Matérias</span>
+            </a>
+
+            <a href="{{ url_for('simulados') }}" class="ativo">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Simulados</span>
+            </a>
+
+            <a href="{{ url_for('desempenho') }}">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span>Desempenho</span>
+            </a>
+
+            <a href="{{ url_for('metas') }}">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Metas</span>
+            </a>
+
+            <a href="{{ url_for('dicas') }}">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span>Dicas de estudo</span>
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="#">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </a>
+
+            <a href="{{ url_for('configuracoes') }}">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-circle-question"></i>
+                <span>Ajuda</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo-simulado">
+
+        <!-- CABEÇALHO -->
+        <header class="topo-simulado">
+
+            <div class="navegacao-simulado">
+                <a href="{{ url_for('simulados') }}" class="voltar-simulado">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+
+                <strong>Simulados</strong>
+
+                <i class="fa-solid fa-caret-right"></i>
+
+                <span>Realizar Simulado</span>
+            </div>
+
+            <div class="icones-topo">
+                <i class="fa-regular fa-bell"></i>
+                <i class="fa-regular fa-circle-user"></i>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+
+        </header>
+
+        <!-- ÁREA PRINCIPAL DA PROVA -->
+        <section class="conteudo-prova">
+
+            <!-- COLUNA ESQUERDA -->
+            <div class="coluna-prova">
+
+                <div class="identificacao-prova">
+
+                    <div class="icone-prova">🎯</div>
+
+                    <div class="titulo-prova">
+                        <h1>Simulado de {{ materia|capitalize }}</h1>
+                        <p>Questão <span id="numeroAtual">1</span> de 10 • 1ª série do Ensino Médio</p>
+                    </div>
+
+                    <div class="controle-tempo">
+                        <span>
+                            <i class="fa-regular fa-clock"></i>
+                            <strong id="cronometro">00:00:00</strong>
+                        </span>
+
+                        <button id="botaoPausa" onclick="pausarSimulado()">PAUSAR</button>
+                    </div>
+
+                    <div class="progresso-area">
+                        <div class="barra-progresso">
+                            <div id="progresso" class="progresso-preenchido"></div>
+                        </div>
+                        <span id="porcentagem">0%</span>
+                    </div>
+
+                </div>
+
+                <!-- CARTÃO DA QUESTÃO -->
+                <div class="questao-card">
+
+                    <div class="tipo-questao">Múltipla escolha</div>
+
+                    <h3 id="enunciado"></h3>
+
+                    <div id="alternativas" class="lista-alternativas"></div>
+
+                    <div class="dica-questao">
+                        <strong>Dica</strong>
+                        <p id="dica"></p>
+                    </div>
+
+                    <div class="navegacao-questoes">
+                        <button id="anterior" onclick="voltarQuestao()">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            Anterior
+                        </button>
+
+                        <button id="proximo" onclick="avancarQuestao()">
+                            Próxima
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COLUNA DIREITA -->
+            <aside class="painel-direito">
+
+                <div class="painel-questoes">
+                    <h3>Questões</h3>
+
+                    <div id="numerosQuestoes" class="grade-questoes"></div>
+
+                    <div class="legendas">
+                        <p><span class="bolinha respondida"></span> Respondida</p>
+                        <p><span class="bolinha andamento"></span> Em andamento</p>
+                        <p><span class="bolinha nao-respondida"></span> Não respondida</p>
+                    </div>
+                </div>
+
+                <div class="resumo-simulado">
+                    <h3>Resumo do simulado</h3>
+
+                    <p>
+                        <i class="fa-regular fa-rectangle-list"></i>
+                        10 questões
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-desktop"></i>
+                        {{ materia|capitalize }}
+                    </p>
+
+                    <p>
+                        <i class="fa-regular fa-id-card"></i>
+                        1ª série do Ensino Médio
+                    </p>
+                </div>
+
+                <button class="finalizar-simulado" onclick="finalizarSimulado()">
+                    Finalizar simulado
+                </button>
+
+            </aside>
+
+        </section>
+
+        <!-- TELA DE RESULTADO -->
+        <section id="telaResultado" class="tela-resultado">
+
+            <div class="resultado-cabecalho">
+                <div class="icone-prova">🎯</div>
+
+                <div>
+                    <h2>Simulado de {{ materia|capitalize }}</h2>
+                    <p>10 Questões • 1ª série do Ensino Médio</p>
+                </div>
+            </div>
+
+            <div class="resultado-layout">
+
+                <!-- RESULTADO PRINCIPAL -->
+                <div class="resultado-principal">
+
+                    <div class="trofeu-resultado">
+                        <i class="fa-solid fa-trophy"></i>
+
+                        <span class="check-trofeu">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    </div>
+
+                    <h1>Parabéns! 🎉</h1>
+                    <h3>Você concluiu o simulado!</h3>
+
+                    <p class="mensagem-resultado">
+                        Excelente trabalho! Continue assim para alcançar seus objetivos.
+                    </p>
+
+                    <h4>Seu desempenho</h4>
+
+                    <div class="estatisticas-resultado">
+
+                        <div class="estatistica">
+                            <i class="fa-solid fa-circle-check acerto"></i>
+                            <strong id="resultadoAcertos">0</strong>
+                            <span>Corretas</span>
+                        </div>
+
+                        <div class="estatistica">
+                            <i class="fa-solid fa-circle-xmark erro"></i>
+                            <strong id="resultadoErros">0</strong>
+                            <span>Erradas</span>
+                        </div>
+
+                        <div class="estatistica">
+                            <i class="fa-regular fa-clock tempo"></i>
+                            <strong id="resultadoTempo">00:00</strong>
+                            <span>Tempo total</span>
+                        </div>
+
+                        <div class="estatistica">
+                            <i class="fa-solid fa-star pontos"></i>
+                            <strong id="resultadoPontos">0</strong>
+                            <span>Pontos</span>
+                        </div>
+
+                    </div>
+
+                    <a href="{{ url_for('simulados') }}" class="botao-voltar">
+                        Voltar aos simulados
+                    </a>
+
+                </div>
+
+                <!-- RESULTADO DAS QUESTÕES -->
+                <aside class="resultado-lateral">
+
+                    <h3>Questões</h3>
+
+                    <div id="questoesResultado" class="grade-resultado"></div>
+
+                    <div class="legenda-resultado">
+                        <p><span class="legenda-verde"></span> Acerto</p>
+                        <p><span class="legenda-vermelha"></span> Erro</p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+// QUESTÕES DE MATEMÁTICA
+const bancoQuestoes = {
+
+    matematica: [
+        {
+            pergunta: "Em uma loja, uma mochila custa R$ 150,00. Durante uma promoção, o estabelecimento oferece um desconto de 20%. Qual será o preço pago pelo cliente após o desconto?",
+            alternativas: ["R$ 100,00", "R$ 110,00", "R$ 120,00", "R$ 125,00", "R$ 130,00"],
+            correta: 2,
+            dica: "Calcule primeiro 20% de R$ 150,00 e depois subtraia esse valor do preço original."
+        },
+        {
+            pergunta: "Uma pessoa percorre 180 km em 3 horas, mantendo velocidade média constante. Qual é a velocidade média desenvolvida?",
+            alternativas: ["30 km/h", "45 km/h", "50 km/h", "60 km/h", "90 km/h"],
+            correta: 3,
+            dica: "Divida a distância total pelo tempo gasto no percurso."
+        },
+        {
+            pergunta: "Uma caixa-d'água possui formato de paralelepípedo retângulo, com 2 m de comprimento, 1,5 m de largura e 2 m de altura. Qual é seu volume?",
+            alternativas: ["4 m³", "5 m³", "6 m³", "7 m³", "8 m³"],
+            correta: 2,
+            dica: "Multiplique comprimento, largura e altura."
+        },
+        {
+            pergunta: "Uma família possui renda mensal de R$ 3.000,00 e gasta 30% desse valor com alimentação. Quanto é destinado à alimentação?",
+            alternativas: ["R$ 600,00", "R$ 750,00", "R$ 800,00", "R$ 900,00", "R$ 1.000,00"],
+            correta: 3,
+            dica: "Transforme 30% em 0,30 e multiplique pela renda."
+        },
+        {
+            pergunta: "Em uma escola, 40 alunos participaram de uma pesquisa. Desses, 25% preferem Matemática como disciplina favorita. Quantos alunos escolheram essa disciplina?",
+            alternativas: ["5", "8", "10", "12", "15"],
+            correta: 2,
+            dica: "25% corresponde à quarta parte de uma quantidade."
+        },
+        {
+            pergunta: "Uma escada de 5 metros está apoiada em uma parede. A base da escada está a 3 metros da parede. Qual é a altura alcançada pela escada?",
+            alternativas: ["2 metros", "3 metros", "4 metros", "5 metros", "6 metros"],
+            correta: 2,
+            dica: "Utilize o teorema de Pitágoras: a² = b² + c²."
+        },
+        {
+            pergunta: "Um produto custava R$ 80,00 e passou a custar R$ 100,00. Qual foi o aumento percentual no preço?",
+            alternativas: ["10%", "15%", "20%", "25%", "30%"],
+            correta: 3,
+            dica: "Calcule o aumento em reais e compare com o preço inicial."
+        },
+        {
+            pergunta: "Uma corrida de táxi cobra uma taxa fixa de R$ 5,00 mais R$ 2,00 por quilômetro rodado. Qual será o valor de uma corrida de 10 km?",
+            alternativas: ["R$ 15,00", "R$ 20,00", "R$ 25,00", "R$ 30,00", "R$ 35,00"],
+            correta: 2,
+            dica: "Multiplique o valor por quilômetro pela distância e some a taxa fixa."
+        },
+        {
+            pergunta: "Uma moeda é lançada uma vez. Qual é a probabilidade de sair cara?",
+            alternativas: ["10%", "20%", "25%", "50%", "100%"],
+            correta: 3,
+            dica: "Considere os dois resultados possíveis e igualmente prováveis."
+        },
+        {
+            pergunta: "Um terreno retangular possui 12 metros de comprimento e 8 metros de largura. Qual é a área desse terreno?",
+            alternativas: ["20 m²", "40 m²", "80 m²", "96 m²", "100 m²"],
+            correta: 3,
+            dica: "A área do retângulo é calculada multiplicando comprimento pela largura."
+        }
+    ]
+
+};
+
+const materia = "{{ materia }}";
+const questoes = bancoQuestoes[materia] || bancoQuestoes.matematica;
+
+let atual = 0;
+let respostas = Array(questoes.length).fill(null);
+let segundos = 0;
+let pausado = false;
+let intervalo = null;
+
+function iniciarCronometro() {
+
+    intervalo = setInterval(() => {
+
+        if (!pausado) {
+            segundos++;
+
+            let horas = String(Math.floor(segundos / 3600)).padStart(2, "0");
+            let minutos = String(Math.floor((segundos % 3600) / 60)).padStart(2, "0");
+            let segundosRestantes = String(segundos % 60).padStart(2, "0");
+
+            document.getElementById("cronometro").textContent =
+                `${horas}:${minutos}:${segundosRestantes}`;
+        }
+
+    }, 1000);
+}
+
+function pausarSimulado() {
+
+    pausado = !pausado;
+
+    document.getElementById("botaoPausa").textContent =
+        pausado ? "CONTINUAR" : "PAUSAR";
+
+}
+
+function mostrarQuestao() {
+
+    const questao = questoes[atual];
+
+    document.getElementById("numeroAtual").textContent = atual + 1;
+    document.getElementById("enunciado").textContent = questao.pergunta;
+    document.getElementById("dica").textContent = questao.dica;
+
+    const alternativas = document.getElementById("alternativas");
+    alternativas.innerHTML = "";
+
+    questao.alternativas.forEach((texto, indice) => {
+
+        const opcao = document.createElement("button");
+        opcao.type = "button";
+        opcao.className = "alternativa";
+
+        if (respostas[atual] === indice) {
+            opcao.classList.add("selecionada");
+        }
+
+        const letra = String.fromCharCode(65 + indice);
+
+        opcao.innerHTML = `
+            <span class="circulo-alternativa"></span>
+            <strong>${letra})</strong> ${texto}
+        `;
+
+        opcao.onclick = () => {
+            respostas[atual] = indice;
+            mostrarQuestao();
+        };
+
+        alternativas.appendChild(opcao);
+
+    });
+
+    document.getElementById("anterior").disabled = atual === 0;
+
+    document.getElementById("proximo").innerHTML =
+        atual === questoes.length - 1
+        ? 'Finalizar <i class="fa-solid fa-check"></i>'
+        : 'Próxima <i class="fa-solid fa-chevron-right"></i>';
+
+    atualizarPainel();
+    atualizarProgresso();
+
+}
+
+function atualizarPainel() {
+
+    const painel = document.getElementById("numerosQuestoes");
+    painel.innerHTML = "";
+
+    questoes.forEach((questao, indice) => {
+
+        const botao = document.createElement("button");
+        botao.textContent = indice + 1;
+        botao.className = "numero-painel";
+
+        if (respostas[indice] !== null) {
+            botao.classList.add("respondida");
+        }
+
+        if (indice === atual) {
+            botao.classList.add("em-andamento");
+        }
+
+        botao.onclick = () => {
+            atual = indice;
+            mostrarQuestao();
+        };
+
+        painel.appendChild(botao);
+
+    });
+
+}
+
+function atualizarProgresso() {
+
+    const respondidas = respostas.filter(resposta => resposta !== null).length;
+    const porcentagem = (respondidas / questoes.length) * 100;
+
+    document.getElementById("progresso").style.width = porcentagem + "%";
+    document.getElementById("porcentagem").textContent =
+        Math.round(porcentagem) + "%";
+
+}
+
+function voltarQuestao() {
+
+    if (atual > 0) {
+        atual--;
+        mostrarQuestao();
+    }
+
+}
+
+function avancarQuestao() {
+
+    if (atual < questoes.length - 1) {
+        atual++;
+        mostrarQuestao();
+    } else {
+        finalizarSimulado();
+    }
+
+}
+
+// FINALIZAR SIMULADO E MOSTRAR RESULTADO
+function finalizarSimulado() {
+
+    const respondidas = respostas.filter(
+        resposta => resposta !== null
+    ).length;
+
+    if (respondidas < questoes.length) {
+        alert("Você ainda possui questões não respondidas!");
+        return;
+    }
+
+    clearInterval(intervalo);
+
+    let acertos = 0;
+
+    const painelResultado = document.getElementById("questoesResultado");
+    painelResultado.innerHTML = "";
+
+    // VERIFICA CADA QUESTÃO
+    questoes.forEach((questao, indice) => {
+
+        const acertou = respostas[indice] === questao.correta;
+
+        if (acertou) {
+            acertos++;
+        }
+
+        const numero = document.createElement("div");
+        numero.textContent = indice + 1;
+
+        numero.className = acertou
+            ? "questao-correta"
+            : "questao-errada";
+
+        painelResultado.appendChild(numero);
+
+    });
+
+    const erros = questoes.length - acertos;
+    const pontos = acertos * 10;
+
+    const minutos = String(Math.floor(segundos / 60)).padStart(2, "0");
+    const segundosRestantes = String(segundos % 60).padStart(2, "0");
+
+    // PREENCHE AS INFORMAÇÕES DO RESULTADO
+    document.getElementById("resultadoAcertos").textContent = acertos;
+
+    document.getElementById("resultadoErros").textContent = erros;
+
+    document.getElementById("resultadoTempo").textContent =
+        `${minutos}:${segundosRestantes}`;
+
+    document.getElementById("resultadoPontos").textContent = pontos;
+
+    // ESCONDE A PROVA E MOSTRA O RESULTADO
+    document.querySelector(".conteudo-prova").style.display = "none";
+
+    const resultado = document.getElementById("telaResultado");
+
+    resultado.style.setProperty("display", "block", "important");
+
+    resultado.scrollIntoView({ behavior: "smooth" });
+
+}
+
+mostrarQuestao();
+iniciarCronometro();
+
+</script>
+
+</body>
+</html>
