@@ -13,7 +13,8 @@
 
         <header>
             <div class="logo">
-                estuda<span>+</span>
+                <img src="{{ url_for('static', filename='icone.png.png') }}" alt="Mascote">
+                <h2>Estuda+</h2>
             </div>
 
             <nav>
@@ -28,7 +29,7 @@
         <main>
 
             <div class="ilustracao">
-                <img src="{{ url_for('static', filename='redefinir_senha.html') }}"
+                <img src="{{ url_for('static', filename='redefinir_senha.png') }}"
                      alt="Ilustração de segurança">
                 <h1>Criar nova senha</h1>
                 <p>Sua nova senha deve ser diferente das anteriores.</p>
@@ -36,7 +37,7 @@
 
             <div class="conteudo">
 
-                <form action="{{ url_for('redefinir_senha') }}" method="POST">
+                <form action="{{ url_for('auth.redefinir_senha') }}" method="POST">
 
                     <label for="senha">Nova senha</label>
                     <input

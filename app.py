@@ -74,7 +74,7 @@ def carregar_usuario(usuario_id):
 # Registrar o Blueprint de autenticação
 from auth import criar_blueprint_auth
 
-auth = criar_blueprint_auth(Usuario)
+auth = criar_blueprint_auth(Usuario, db)
 app.register_blueprint(auth)
 
 
