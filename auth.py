@@ -70,11 +70,6 @@ def criar_blueprint_auth(Usuario, db):
     def cadastro_sucesso():
         return render_template("cadastro_sucesso.html")
 
-    # Página de esqueci a senha
-    @auth.route("/esqueceu-senha", methods=["GET", "POST"])
-    def esqueceu_senha():
-        return render_template("esqueceu_senha.html")
-
     # Página de logout
     @auth.route("/logout", methods=["GET", "POST"])
     def logout():
@@ -84,6 +79,21 @@ def criar_blueprint_auth(Usuario, db):
 
         return render_template("logout.html")
 
+   
+    # Solicitar recuperação de senha
+    @auth.route("/esqueceu-senha", methods=["GET", "POST"])
+    def esqueceu_senha():
+        if request.method == "POST":
+            email = request.form.get("email")
+            usuario = Usuario.query.filter_by(email=email).first()
+
+            if usuario:
+                return redirect(url_for("auth.redefinir_senha", email=email))
+
+            flash("E-mail não encontrado.")
+
+        return render_template("esqueceu_senha.html")
+
     # Página de senha alterada
     @auth.route("/senha_alterada")
     def senha_alterada():
@@ -92,20 +102,30 @@ def criar_blueprint_auth(Usuario, db):
     # Redefinir senha
     @auth.route("/redefinir_senha", methods=["GET", "POST"])
     def redefinir_senha():
+        email = request.args.get("email") or request.form.get("email")
+        usuario = Usuario.query.filter_by(email=email).first()
+
+        if not usuario:
+            flash("Usuário não encontrado.")
+            return redirect(url_for("auth.esqueceu_senha"))
+
         if request.method == "POST":
             senha = request.form.get("senha")
             confirmar_senha = request.form.get("confirmar_senha")
 
             if not senha or senha != confirmar_senha:
-                flash("As senhas não são iguais.", "erro")
-                return redirect(url_for("auth.redefinir_senha"))
+                flash("As senhas não são iguais.")
+                return redirect(url_for("auth.redefinir_senha", email=email))
 
             if len(senha) < 8:
-                flash("A senha precisa ter pelo menos 8 caracteres.", "erro")
-                return redirect(url_for("auth.redefinir_senha"))
+                flash("A senha precisa ter pelo menos 8 caracteres.")
+                return redirect(url_for("auth.redefinir_senha", email=email))
+
+            usuario.senha = generate_password_hash(senha)
+            db.session.commit()
 
             return redirect(url_for("auth.senha_alterada"))
 
-        return render_template("redefinir_senha.html")
-
+        return render_template("redefinir_senha.html", email=email)
     return auth
+    

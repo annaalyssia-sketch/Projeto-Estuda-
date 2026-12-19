@@ -708,8 +708,9 @@ function avancarQuestao() {
 
 }
 
+
 // FINALIZAR SIMULADO E MOSTRAR RESULTADO
-function finalizarSimulado() {
+async function finalizarSimulado() {
 
     const respondidas = respostas.filter(
         resposta => resposta !== null
@@ -749,6 +750,30 @@ function finalizarSimulado() {
 
     const erros = questoes.length - acertos;
     const pontos = acertos * 10;
+// SALVA O RESULTADO NO BANCO DE DADOS
+try {
+    const resposta = await fetch("{{ url_for('salvar_resultado_simulado') }}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            materia: materia,
+            acertos: acertos,
+            erros: erros,
+            total_questoes: questoes.length,
+            tempo_segundos: segundos
+        })
+    });
+
+    if (!resposta.ok) {
+        throw new Error("Não foi possível salvar o resultado.");
+    }
+
+} catch (erro) {
+    alert("O resultado foi calculado, mas não foi possível salvá-lo.");
+    console.error(erro);
+}
 
     const minutos = String(Math.floor(segundos / 60)).padStart(2, "0");
     const segundosRestantes = String(segundos % 60).padStart(2, "0");

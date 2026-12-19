@@ -1,8 +1,7 @@
-
-from flask import Flask, redirect, url_for, render_template, request, flash
+from flask import Flask, redirect, url_for, render_template, request, flash, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, current_user
-from datetime import datetime
+from datetime import datetime, timedelta
 from sqlalchemy import or_
 
 app = Flask(__name__)
@@ -64,7 +63,15 @@ class Meta(db.Model):
         db.ForeignKey("usuario.id"),
         nullable=False
     )
-
+class ResultadoSimulado(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    usuario_id = db.Column(db.Integer, db.ForeignKey("usuario.id"), nullable=False)
+    materia = db.Column(db.String(50), nullable=False)
+    acertos = db.Column(db.Integer, nullable=False)
+    erros = db.Column(db.Integer, nullable=False)
+    total_questoes = db.Column(db.Integer, nullable=False)
+    tempo_segundos = db.Column(db.Integer, nullable=False)
+    data = db.Column(db.DateTime, default=datetime.utcnow)
 
 # Buscar usuário pelo ID
 @login_manager.user_loader
@@ -283,6 +290,46 @@ def materias():
 def simulados():
     return render_template("simulados.html")
 
+@app.route("/simulados/salvar", methods=["POST"])
+@login_required
+def salvar_resultado_simulado():
+
+    dados = request.get_json()
+
+    if not dados:
+        return jsonify({"erro": "Dados não recebidos"}), 400
+
+    materia = dados.get("materia")
+    acertos = dados.get("acertos")
+    erros = dados.get("erros")
+    total = dados.get("total_questoes")
+    tempo = dados.get("tempo_segundos")
+
+    if materia not in ["matematica", "fisica", "portugues", "ingles"]:
+        return jsonify({"erro": "Matéria inválida"}), 400
+
+    if not all(isinstance(valor, int) for valor in [acertos, erros, total, tempo]):
+        return jsonify({"erro": "Dados inválidos"}), 400
+
+    if acertos < 0 or erros < 0 or total <= 0 or tempo < 0:
+        return jsonify({"erro": "Valores inválidos"}), 400
+
+    if acertos + erros != total:
+        return jsonify({"erro": "Quantidade de questões inválida"}), 400
+
+    resultado = ResultadoSimulado(
+        usuario_id=current_user.id,
+        materia=materia,
+        acertos=acertos,
+        erros=erros,
+        total_questoes=total,
+        tempo_segundos=tempo
+    )
+
+    db.session.add(resultado)
+    db.session.commit()
+
+    return jsonify({"mensagem": "Resultado salvo com sucesso!"})
 
 # Realizar simulado
 @app.route("/simulados/<materia>")
@@ -412,6 +459,85 @@ def nova_meta():
         return redirect(url_for("metas"))
 
     return render_template("nova_meta.html")
+
+
+# Preparar dados de demonstração
+@app.route("/preparar-demonstracao", methods=["POST"])
+@login_required
+def preparar_demonstracao():
+
+    hoje = datetime.now().date()
+
+    # Criar cronograma de exemplo
+    if not Cronograma.query.filter_by(usuario_id=current_user.id).first():
+
+        cronograma_exemplo = Cronograma(
+            usuario_id=current_user.id,
+            data=(hoje + timedelta(days=1)).strftime("%Y-%m-%d"),
+            lembrete="Não esquecer de revisar os conteúdos!"
+        )
+
+        cronograma_exemplo.atividades = [
+            Atividade(
+                nome="Matemática - Revisar funções",
+                horario_inicio="08:00",
+                horario_fim="09:00"
+            ),
+            Atividade(
+                nome="Português - Estudar interpretação",
+                horario_inicio="09:30",
+                horario_fim="10:30"
+            ),
+            Atividade(
+                nome="Física - Resolver exercícios",
+                horario_inicio="14:00",
+                horario_fim="15:00"
+            )
+        ]
+
+        db.session.add(cronograma_exemplo)
+
+    # Criar meta de exemplo
+    if not Meta.query.filter_by(usuario_id=current_user.id).first():
+
+        meta_exemplo = Meta(
+            titulo="Estudar para as provas",
+            descricao="Revisar os conteúdos e resolver exercícios.",
+            data_conclusao=hoje + timedelta(days=15),
+            progresso=50,
+            usuario_id=current_user.id
+        )
+
+        db.session.add(meta_exemplo)
+
+    # Criar resultados de simulados
+    if not ResultadoSimulado.query.filter_by(usuario_id=current_user.id).first():
+
+        resultados = [
+            ResultadoSimulado(
+                usuario_id=current_user.id,
+                materia="matematica",
+                acertos=8,
+                erros=2,
+                total_questoes=10,
+                tempo_segundos=900
+            ),
+            ResultadoSimulado(
+                usuario_id=current_user.id,
+                materia="portugues",
+                acertos=7,
+                erros=3,
+                total_questoes=10,
+                tempo_segundos=780
+            )
+        ]
+
+        db.session.add_all(resultados)
+
+    db.session.commit()
+
+    flash("Dados de demonstração preparados com sucesso!")
+    return redirect(url_for("tela_principal"))
 
 
 # Criar tabelas
