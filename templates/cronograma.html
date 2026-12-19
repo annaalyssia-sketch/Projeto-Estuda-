@@ -139,14 +139,22 @@
                                         <h3>{{ item.data }}</h3>
                                     </div>
 
-                                    <form method="POST"
-                                          action="{{ url_for('excluir_cronograma', id=item.id) }}">
+                                    <div class="acoes-cronograma">
+                                        <a class="botao-editar"
+                                            href="{{ url_for('editar_cronograma', id=item.id) }}">
+                                             Editar
+                                        </a>
 
-                                        <button class="botao-excluir" type="submit">
-                                            Excluir
+                                        <form method="POST"
+                                            action="{{ url_for('excluir_cronograma', id=item.id) }}">
+
+                                          <button class="botao-excluir" type="submit">
+                                                Excluir
                                         </button>
 
-                                    </form>
+                                        </form>
+
+                                    </div>
 
                                 </div>
 

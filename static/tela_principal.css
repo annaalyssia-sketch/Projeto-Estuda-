@@ -787,3 +787,10 @@ footer {
     }
 
 }
+.pesquisa button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font-size: inherit;
+}

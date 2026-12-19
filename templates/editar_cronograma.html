@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar cronograma | Estuda+</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cronograma.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('tela_principal') }}">⌂ &nbsp; Início</a>
+            <p class="menu-titulo">ESTUDOS</p>
+            <a class="ativo" href="{{ url_for('cronograma') }}">▦ &nbsp; Cronograma</a>
+            <a href="#">♧ &nbsp; Materiais</a>
+            <a href="#">◎ &nbsp; Simulados</a>
+            <a href="#">▣ &nbsp; Desempenho</a>
+            <a href="#">◇ &nbsp; Metas</a>
+            <a href="#">♡ &nbsp; Dicas de estudo</a>
+            <p class="menu-titulo">CONTA</p>
+            <a href="#">♙ &nbsp; Perfil</a>
+            <a href="{{ url_for('configuracoes') }}">⚙ &nbsp; Configurações</a>
+            <a href="#">ⓘ &nbsp; Ajuda</a>
+        </nav>
+    </aside>
+
+    <div class="conteudo">
+
+        <header class="topbar">
+            <h2>
+                <a href="{{ url_for('cronograma') }}">‹ Cronograma</a>
+                <span class="separador">›</span>
+                <span class="pagina-atual">Editar cronograma</span>
+            </h2>
+
+            <div class="top-icons">
+                <span>♧</span>
+                <span>☻</span>
+            </div>
+        </header>
+
+        <main class="dashboard">
+
+            <section class="area-principal">
+
+                <div class="titulo-criar">
+                    <span class="icone-calendario">▦</span>
+                    <div>
+                        <h2>Editar cronograma</h2>
+                        <p>Atualize seu plano de estudos e organize sua semana.</p>
+                    </div>
+                </div>
+
+                {% with mensagens = get_flashed_messages() %}
+                    {% if mensagens %}
+                        {% for mensagem in mensagens %}
+                            <div class="mensagem">{{ mensagem }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST"
+                      action="{{ url_for('editar_cronograma', id=item.id) }}"
+                      class="form-cronograma">
+
+                    <section class="form-card">
+                        <h3>1. Selecione a data</h3>
+                        <p>Escolha o dia para organizar seu cronograma.</p>
+
+                        <input type="date"
+                               name="data"
+                               value="{{ item.data }}"
+                               required>
+                    </section>
+
+                    <section class="form-card">
+                        <h3>2. Adicione suas atividades</h3>
+                        <p>Escolha a disciplina, a atividade e o horário de cada tarefa.</p>
+
+                        <div id="atividades-container">
+
+                            {% for atividade in item.atividades %}
+                                {% set partes = atividade.nome.split(' - ', 1) %}
+
+                                <div class="atividade-linha">
+
+                                    <div class="campo">
+                                        <label>Disciplina</label>
+                                        <select name="materia[]" required>
+                                            <option value="">Selecione</option>
+
+                                            {% for materia in ['Matemática', 'Português', 'Física', 'Química', 'Biologia', 'História', 'Geografia', 'Programação', 'Outra'] %}
+                                                <option value="{{ materia }}"
+                                                    {% if partes[0] == materia %}selected{% endif %}>
+                                                    {{ materia }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label>Nome da atividade</label>
+                                        <input type="text"
+                                               name="atividade_nome[]"
+                                               value="{{ partes[1] if partes|length > 1 else partes[0] }}"
+                                               placeholder="Ex: Fazer exercícios"
+                                               required>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label>Início</label>
+                                        <input type="time"
+                                               name="horario_inicio[]"
+                                               value="{{ atividade.horario_inicio or '' }}">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label>Fim</label>
+                                        <input type="time"
+                                               name="horario_fim[]"
+                                               value="{{ atividade.horario_fim or '' }}">
+                                    </div>
+
+                                    <button type="button"
+                                            class="botao-remover"
+                                            onclick="removerAtividade(this)">×</button>
+
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                        <button type="button"
+                                class="botao-adicionar"
+                                onclick="adicionarAtividade()">
+                            + Adicionar atividade
+                        </button>
+                    </section>
+
+                    <section class="form-card">
+                        <h3>Atividades direcionadas</h3>
+
+                        <div id="resumo-atividades">
+                            <p class="texto-vazio">Suas atividades aparecerão aqui.</p>
+                        </div>
+                    </section>
+
+                    <section class="form-card">
+                        <h3>3. Definir lembrete (opcional)</h3>
+                        <p>Receba lembretes para não esquecer seus estudos.</p>
+
+                        <label class="check-lembrete">
+                            <input type="checkbox"
+                                   id="ativar_lembrete"
+                                   name="ativar_lembrete"
+                                   value="sim"
+                                   onchange="mostrarLembrete()"
+                                   {% if item.lembrete %}checked{% endif %}>
+                            Ativar lembrete
+                        </label>
+
+                        <div id="campo-lembrete"
+                             class="campo-lembrete {% if not item.lembrete %}escondido{% endif %}">
+
+                            <label for="lembrete">Seu lembrete</label>
+
+                            <textarea name="lembrete"
+                                      id="lembrete"
+                                      placeholder="Escreva seu lembrete...">{{ item.lembrete or '' }}</textarea>
+                        </div>
+                    </section>
+
+                    <div class="acoes-formulario">
+                        <a href="{{ url_for('cronograma') }}" class="botao-cancelar">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="botao-salvar">
+                            Salvar alterações
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <aside class="painel-direito">
+
+                <section class="painel-card">
+                    <h3>▦ &nbsp; Prévia da semana</h3>
+
+                    <div class="previa-semana">
+                        <div class="previa-topo"></div>
+
+                        <div class="previa-vazia">
+                            <span>🌿</span>
+                            <p>Atualize suas atividades e mantenha sua programação organizada.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="painel-card dica-card">
+                    <h3>♧ &nbsp; Dica do dia</h3>
+
+                    <div class="mascote-dica">
+                        <img class="imagem-cronograma"
+                             src="{{ url_for('static', filename='icone_cronograma.png') }}"
+                             alt="Mascote cronograma">
+                    </div>
+
+                    <p>
+                        Planejar é o primeiro passo para a consistência!
+                        Monte seu cronograma semanalmente e ajuste sempre que precisar.
+                    </p>
+                </section>
+
+            </aside>
+
+        </main>
+    </div>
+</div>
+
+<script>
+function adicionarAtividade() {
+    const container = document.getElementById("atividades-container");
+
+    const linha = document.createElement("div");
+    linha.className = "atividade-linha";
+
+    linha.innerHTML = `
+        <div class="campo">
+            <label>Disciplina</label>
+            <select name="materia[]" required>
+                <option value="">Selecione</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Português">Português</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+                <option value="Biologia">Biologia</option>
+                <option value="História">História</option>
+                <option value="Geografia">Geografia</option>
+                <option value="Programação">Programação</option>
+                <option value="Outra">Outra</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Nome da atividade</label>
+            <input type="text"
+                   name="atividade_nome[]"
+                   placeholder="Ex: Fazer exercícios"
+                   required>
+        </div>
+
+        <div class="campo">
+            <label>Início</label>
+            <input type="time" name="horario_inicio[]">
+        </div>
+
+        <div class="campo">
+            <label>Fim</label>
+            <input type="time" name="horario_fim[]">
+        </div>
+
+        <button type="button"
+                class="botao-remover"
+                onclick="removerAtividade(this)">×</button>
+    `;
+
+    container.appendChild(linha);
+    atualizarResumo();
+}
+
+function removerAtividade(botao) {
+    const linhas = document.querySelectorAll(".atividade-linha");
+
+    if (linhas.length > 1) {
+        botao.parentElement.remove();
+        atualizarResumo();
+    }
+}
+
+function atualizarResumo() {
+    const resumo = document.getElementById("resumo-atividades");
+    const linhas = document.querySelectorAll(".atividade-linha");
+
+    resumo.innerHTML = "";
+    let quantidade = 0;
+
+    linhas.forEach(function(linha) {
+        const materia = linha.querySelector('[name="materia[]"]').value;
+        const nome = linha.querySelector('[name="atividade_nome[]"]').value;
+
+        if (materia || nome) {
+            const item = document.createElement("p");
+            item.className = "atividade-resumo";
+            item.textContent = (materia ? materia + " — " : "") + nome;
+            resumo.appendChild(item);
+            quantidade++;
+        }
+    });
+
+    if (quantidade === 0) {
+        resumo.innerHTML =
+            '<p class="texto-vazio">Suas atividades aparecerão aqui.</p>';
+    }
+}
+
+function mostrarLembrete() {
+    const checkbox = document.getElementById("ativar_lembrete");
+    const campo = document.getElementById("campo-lembrete");
+
+    campo.classList.toggle("escondido", !checkbox.checked);
+}
+
+document.addEventListener("input", function(event) {
+    if (event.target.closest(".atividade-linha")) {
+        atualizarResumo();
+    }
+});
+
+document.addEventListener("change", function(event) {
+    if (event.target.closest(".atividade-linha")) {
+        atualizarResumo();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    atualizarResumo();
+    mostrarLembrete();
+});
+</script>
+
+</body>
+</html>

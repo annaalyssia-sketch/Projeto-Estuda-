@@ -805,4 +805,28 @@ footer {
         max-height: 160px;
     }
 }
+.acoes-cronograma {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
+.acoes-cronograma form {
+    margin: 0;
+}
+
+.botao-editar {
+    background-color: #e8f0e8;
+    color: #47764d;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.botao-editar:hover {
+    background-color: #d5e7d6;
+}

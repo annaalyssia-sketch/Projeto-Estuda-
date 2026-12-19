@@ -3,6 +3,7 @@ from flask import Flask, redirect, url_for, render_template, request, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_required, current_user
 from datetime import datetime
+from sqlalchemy import or_
 
 app = Flask(__name__)
 
@@ -90,6 +91,48 @@ def inicio():
 def tela_principal():
     return render_template("tela_principal.html")
 
+# Tela de pesquisa
+@app.route("/buscar")
+@login_required
+def buscar():
+
+    termo = request.args.get("q", "").strip()
+
+    cronogramas = []
+    atividades = []
+    metas_encontradas = []
+
+    if termo:
+        like = f"%{termo}%"
+
+        cronogramas = Cronograma.query.filter(
+            Cronograma.usuario_id == current_user.id,
+            or_(
+                Cronograma.data.ilike(like),
+                Cronograma.lembrete.ilike(like)
+            )
+        ).all()
+
+        atividades = Atividade.query.join(Cronograma).filter(
+            Cronograma.usuario_id == current_user.id,
+            Atividade.nome.ilike(like)
+        ).all()
+
+        metas_encontradas = Meta.query.filter(
+            Meta.usuario_id == current_user.id,
+            or_(
+                Meta.titulo.ilike(like),
+                Meta.descricao.ilike(like)
+            )
+        ).all()
+
+    return render_template(
+        "buscar.html",
+        termo=termo,
+        cronogramas=cronogramas,
+        atividades=atividades,
+        metas=metas_encontradas
+    )
 
 # Página do cronograma
 @app.route("/cronograma")
@@ -156,6 +199,59 @@ def criar_cronograma():
 
     return render_template("criar_cronograma.html")
 
+
+# Editar cronograma
+@app.route("/cronograma/editar/<int:id>", methods=["GET", "POST"])
+@login_required
+def editar_cronograma(id):
+
+    item = Cronograma.query.filter_by(
+        id=id,
+        usuario_id=current_user.id
+    ).first_or_404()
+
+    if request.method == "POST":
+
+        data = request.form.get("data")
+        nomes = request.form.getlist("atividade_nome[]")
+        materias = request.form.getlist("materia[]")
+        inicios = request.form.getlist("horario_inicio[]")
+        finais = request.form.getlist("horario_fim[]")
+
+        if not data:
+            flash("Selecione uma data.")
+            return redirect(url_for("editar_cronograma", id=id))
+
+        novas_atividades = []
+
+        for i in range(len(nomes)):
+            if i < len(materias) and nomes[i].strip() and materias[i].strip():
+                atividade = Atividade(
+                    nome=materias[i] + " - " + nomes[i],
+                    horario_inicio=inicios[i] if i < len(inicios) else None,
+                    horario_fim=finais[i] if i < len(finais) else None
+                )
+                novas_atividades.append(atividade)
+
+        if not novas_atividades:
+            flash("Adicione pelo menos uma atividade.")
+            return redirect(url_for("editar_cronograma", id=id))
+
+        item.data = data
+        item.lembrete = request.form.get("lembrete") or None
+
+        item.atividades.clear()
+        item.atividades.extend(novas_atividades)
+
+        db.session.commit()
+
+        flash("Cronograma atualizado com sucesso!")
+        return redirect(url_for("cronograma"))
+
+    return render_template(
+        "editar_cronograma.html",
+        item=item
+    )
 
 # Excluir cronograma
 @app.route("/cronograma/excluir/<int:id>", methods=["POST"])

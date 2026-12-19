@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estuda+ | Pesquisa</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_principal.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .resultado-pesquisa {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+
+        .resultado-pesquisa h3 {
+            margin-bottom: 10px;
+        }
+
+        .resultado-pesquisa p {
+            margin: 8px 0;
+        }
+
+        .sem-resultado {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .voltar:hover {
+             color: #333333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icone_frase.png') }}" alt="Mascote + frase">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('tela_principal') }}">
+                <i class="fa-solid fa-house"></i> Início
+            </a>
+
+            <p class="categoria">ESTUDOS</p>
+
+            <a href="{{ url_for('cronograma') }}">
+                <i class="fa-solid fa-calendar-days"></i> Cronograma
+            </a>
+
+            <a href="{{ url_for('materias') }}">
+                <i class="fa-solid fa-book"></i> Matérias
+            </a>
+
+            <a href="{{ url_for('simulados') }}">
+                <i class="fa-solid fa-file-pen"></i> Simulados
+            </a>
+
+            <a href="{{ url_for('desempenho') }}">
+                <i class="fa-solid fa-chart-column"></i> Desempenho
+            </a>
+
+            <a href="{{ url_for('metas') }}">
+                <i class="fa-solid fa-crosshairs"></i> Metas
+            </a>
+
+            <a href="{{ url_for('dicas') }}">
+                <i class="fa-regular fa-lightbulb"></i> Dicas de estudo
+            </a>
+
+            <p class="categoria">CONTA</p>
+
+            <a href="{{ url_for('perfil') }}">♙ Perfil</a>
+
+            <a href="{{ url_for('configuracoes') }}">
+                <i class="fa-solid fa-gear"></i> Configurações
+            </a>
+
+            <a href="{{ url_for('ajuda') }}">
+                <i class="fa-regular fa-circle-question"></i> Ajuda
+            </a>
+        </nav>
+
+        <a href="{{ url_for('auth.logout') }}" class="sair">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <h2>Resultados da pesquisa</h2>
+
+            <div class="top-actions">
+                <i class="fa-regular fa-circle-user"></i>
+            </div>
+        </header>
+
+        <div class="dashboard">
+
+            <section class="conteudo">
+
+                <a href="{{ url_for('tela_principal') }}" class="voltar">
+                    <i class="fa-solid fa-arrow-left"></i> Voltar ao início
+                </a>
+
+                <h2>Pesquisa: "{{ termo }}"</h2>
+
+                {% if cronogramas or atividades or metas %}
+
+                    {% if cronogramas %}
+                        <div class="resultado-pesquisa">
+                            <h3><i class="fa-solid fa-calendar-days"></i> Cronogramas</h3>
+
+                            {% for item in cronogramas %}
+                                <p><strong>Data:</strong> {{ item.data }}</p>
+                                <p><strong>Lembrete:</strong> {{ item.lembrete or "Sem lembrete" }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% if atividades %}
+                        <div class="resultado-pesquisa">
+                            <h3><i class="fa-solid fa-book"></i> Atividades</h3>
+
+                            {% for atividade in atividades %}
+                                <p><strong>Atividade:</strong> {{ atividade.nome }}</p>
+                                <p>
+                                    <strong>Horário:</strong>
+                                    {{ atividade.horario_inicio or "--:--" }}
+                                    até
+                                    {{ atividade.horario_fim or "--:--" }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% if metas %}
+                        <div class="resultado-pesquisa">
+                            <h3><i class="fa-solid fa-crosshairs"></i> Metas</h3>
+
+                            {% for meta in metas %}
+                                <p><strong>Título:</strong> {{ meta.titulo }}</p>
+                                <p><strong>Descrição:</strong> {{ meta.descricao or "Sem descrição" }}</p>
+                                <p><strong>Conclusão:</strong> {{ meta.data_conclusao.strftime('%d/%m/%Y') }}</p>
+                                <p><strong>Progresso:</strong> {{ meta.progresso }}%</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="sem-resultado">
+                        <h3><i class="fa-solid fa-magnifying-glass"></i> Nenhum resultado encontrado</h3>
+                        <p>Não encontramos informações para "{{ termo }}".</p>
+                        <p>Tente pesquisar outro termo.</p>
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
